@@ -281,7 +281,7 @@ class FPSCounter extends Sprite
 		if (debugLevel >= 4)
 			setBox(index++, 'OpenFL - ' + graphicsLabel
 				+ '\n' + audioLabel
-				+ '\nPlus Engine v' + MainMenuState.plusEngineVersion
+				+ '\nRequiem Engine v1.0'
 				+ '\nPsych v' + MainMenuState.psychEngineVersion, true);
 
 		hideUnusedBoxes(index);
@@ -488,8 +488,8 @@ class FPSCounter extends Sprite
 		#if sys
 		var loaded:Bool = false;
 		// Intentar obtener información desde la API de GitHub
-		var http = new Http('https://api.github.com/repos/Psych-Plus-Team/FNF-PlusEngine/commits?per_page=1');
-		http.addHeader('User-Agent', 'FNF-PlusEngine');
+		var http = new Http('https://api.github.com/repos/AntiGWZF/FNF-PlusEngine/commits?per_page=1');
+		http.addHeader('User-Agent', 'RequiemEngine');
 
 		http.onData = function(data:String)
 		{

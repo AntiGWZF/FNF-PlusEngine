@@ -36,26 +36,41 @@ class InitialState extends MusicBeatState
 
 	function createStartupScreen():Void
 	{
-		var background = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0xFF151022);
+		var background = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0xFF14091F);
 		add(background);
 
 		var panelWidth:Int = Std.int(Math.min(640, FlxG.width - 64));
 		var panelX:Float = (FlxG.width - panelWidth) * 0.5;
-		var panelY:Float = FlxG.height * 0.58;
-		var title = new FlxText(panelX, panelY - 58, panelWidth, 'PLUS ENGINE', 28);
-		title.setFormat(Paths.font('vcr.ttf'), 28, FlxColor.WHITE, CENTER);
-		add(title);
+		var panelY:Float = FlxG.height * 0.72;
 
-		startupLabel = new FlxText(panelX, panelY - 22, panelWidth, '', 16);
-		startupLabel.setFormat(Paths.font('vcr.ttf'), 16, 0xFFD9D2F0, CENTER);
+		var logoGraphic = Paths.image('requiemLogo');
+		if (logoGraphic != null)
+		{
+			var logo = new FlxSprite(0, 0, logoGraphic);
+			logo.antialiasing = true;
+			logo.setGraphicSize(Std.int(Math.min(540, FlxG.width * 0.45)));
+			logo.updateHitbox();
+			logo.screenCenter(X);
+			logo.y = Math.max(36, panelY - logo.height - 54);
+			add(logo);
+		}
+		else
+		{
+			var title = new FlxText(panelX, panelY - 58, panelWidth, 'REQUIEM ENGINE', 28);
+			title.setFormat(Paths.font('vcr.ttf'), 28, FlxColor.WHITE, CENTER);
+			add(title);
+		}
+
+		startupLabel = new FlxText(panelX, panelY - 26, panelWidth, '', 16);
+		startupLabel.setFormat(Paths.font('vcr.ttf'), 16, 0xFFE8D8FF, CENTER);
 		add(startupLabel);
 
-		var barBack = new FlxSprite(panelX, panelY + 12).makeGraphic(panelWidth, 16, 0xFF34284B);
+		var barBack = new FlxSprite(panelX, panelY + 10).makeGraphic(panelWidth, 16, 0xFF2B1640);
 		add(barBack);
-		startupFill = new FlxSprite(panelX + 2, panelY + 14).makeGraphic(panelWidth - 4, 12, 0xFF8F55DF);
+		startupFill = new FlxSprite(panelX + 2, panelY + 12).makeGraphic(panelWidth - 4, 12, 0xFF9B4DFF);
 		startupFill.origin.set(0, 0);
 		add(startupFill);
-		setStartupProgress('Preparing engine...', 0);
+		setStartupProgress('Preparing Requiem Engine...', 0);
 	}
 
 	function setStartupProgress(label:String, step:Int):Void

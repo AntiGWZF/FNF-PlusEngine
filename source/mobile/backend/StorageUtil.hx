@@ -24,9 +24,9 @@ class StorageUtil
 {
 	#if sys
 	private static final rootDir:String = LimeSystem.applicationStorageDirectory;
-	private static final publicFolderName:String = '.PlusEngine';
-	private static final legacyPublicFolderName:String = 'PlusEngine';
-	private static final androidPackageName:String = 'com.leninasto.plusengine';
+	private static final publicFolderName:String = 'RequiemEngine';
+	private static final legacyPublicFolderName:String = '.RequiemEngine';
+	private static final androidPackageName:String = 'com.antigwzf.requiemengine';
 
 	#if android
 	private static var cachedStorageType:String = null;
@@ -112,9 +112,9 @@ class StorageUtil
 	{
 		return switch (storageType)
 		{
-			case null, '', 'EXTERNAL_DATA': 'INTERNAL';
-			case 'EXTERNAL': 'EXTERNAL';
-			default: 'INTERNAL';
+			case 'INTERNAL', 'EXTERNAL_DATA': 'INTERNAL';
+			case null, '', 'EXTERNAL': 'EXTERNAL';
+			default: 'EXTERNAL';
 		}
 	}
 
@@ -396,6 +396,7 @@ class StorageUtil
 		if (useExternalModsStorage())
 		{
 			directories.push(getPublicStorageDirectory());
+			directories.push(getPublicModsDirectory());
 		}
 
 		var allDirectoriesCreated = true;

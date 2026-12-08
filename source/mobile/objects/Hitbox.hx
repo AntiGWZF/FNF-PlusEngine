@@ -58,38 +58,38 @@ class Hitbox extends MobileInputManager implements IMobileControls
 			final ARROW_SPREAD = 30;
 
 			add(buttonLeft = createHint(SCREEN_MIDDLE - (ARROW_DISTANCE * 1.5) - (ARROW_HITBOX_SIZE / 2) - ARROW_SPREAD, 0, ARROW_HITBOX_SIZE,
-				FlxG.height, 0xFFC24B99));
+				FlxG.height, 0xFFC24B99, 'LEFT'));
 			add(buttonDown = createHint(SCREEN_MIDDLE - (ARROW_DISTANCE * 0.5) - (ARROW_HITBOX_SIZE / 2) - ARROW_SPREAD, 0, ARROW_HITBOX_SIZE,
-				FlxG.height, 0xFF00FFFF));
+				FlxG.height, 0xFF00FFFF, 'DOWN'));
 			add(buttonUp = createHint(SCREEN_MIDDLE + (ARROW_DISTANCE * 0.5) - (ARROW_HITBOX_SIZE / 2) + ARROW_SPREAD, 0, ARROW_HITBOX_SIZE,
-				FlxG.height, 0xFF12FA05));
+				FlxG.height, 0xFF12FA05, 'UP'));
 			add(buttonRight = createHint(SCREEN_MIDDLE + (ARROW_DISTANCE * 1.5) - (ARROW_HITBOX_SIZE / 2) + ARROW_SPREAD, 0, ARROW_HITBOX_SIZE,
-				FlxG.height, 0xFFF9393F));
+				FlxG.height, 0xFFF9393F, 'RIGHT'));
 		}
 		else
 		{
 			switch (extraMode)
 			{
 				case NONE:
-					add(buttonLeft  = createHint(0, 0, Std.int(FlxG.width / 4), FlxG.height, 0xFFC24B99));
-					add(buttonDown  = createHint(FlxG.width / 4, 0, Std.int(FlxG.width / 4), FlxG.height, 0xFF00FFFF));
-					add(buttonUp    = createHint(FlxG.width / 2, 0, Std.int(FlxG.width / 4), FlxG.height, 0xFF12FA05));
-					add(buttonRight = createHint((FlxG.width / 2) + (FlxG.width / 4), 0, Std.int(FlxG.width / 4), FlxG.height, 0xFFF9393F));
+					add(buttonLeft  = createHint(0, 0, Std.int(FlxG.width / 4), FlxG.height, 0xFFC24B99, 'LEFT'));
+					add(buttonDown  = createHint(FlxG.width / 4, 0, Std.int(FlxG.width / 4), FlxG.height, 0xFF00FFFF, 'DOWN'));
+					add(buttonUp    = createHint(FlxG.width / 2, 0, Std.int(FlxG.width / 4), FlxG.height, 0xFF12FA05, 'UP'));
+					add(buttonRight = createHint((FlxG.width / 2) + (FlxG.width / 4), 0, Std.int(FlxG.width / 4), FlxG.height, 0xFFF9393F, 'RIGHT'));
 
 				case SINGLE:
-					add(buttonLeft  = createHint(0, offsetSec, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4) * 3, 0xFFC24B99));
-					add(buttonDown  = createHint(FlxG.width / 4, offsetSec, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4) * 3, 0xFF00FFFF));
-					add(buttonUp    = createHint(FlxG.width / 2, offsetSec, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4) * 3, 0xFF12FA05));
-					add(buttonRight = createHint((FlxG.width / 2) + (FlxG.width / 4), offsetSec, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4) * 3, 0xFFF9393F));
-					add(buttonExtra = createHint(0, offsetFir, FlxG.width, Std.int(FlxG.height / 4), 0xFF0066FF));
+					add(buttonLeft  = createHint(0, offsetSec, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4) * 3, 0xFFC24B99, 'LEFT'));
+					add(buttonDown  = createHint(FlxG.width / 4, offsetSec, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4) * 3, 0xFF00FFFF, 'DOWN'));
+					add(buttonUp    = createHint(FlxG.width / 2, offsetSec, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4) * 3, 0xFF12FA05, 'UP'));
+					add(buttonRight = createHint((FlxG.width / 2) + (FlxG.width / 4), offsetSec, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4) * 3, 0xFFF9393F, 'RIGHT'));
+					add(buttonExtra = createHint(0, offsetFir, FlxG.width, Std.int(FlxG.height / 4), 0xFF0066FF, 'S'));
 
 				case DOUBLE:
-					add(buttonLeft   = createHint(0, offsetSec, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4) * 3, 0xFFC24B99));
-					add(buttonDown   = createHint(FlxG.width / 4, offsetSec, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4) * 3, 0xFF00FFFF));
-					add(buttonUp     = createHint(FlxG.width / 2, offsetSec, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4) * 3, 0xFF12FA05));
-					add(buttonRight  = createHint((FlxG.width / 2) + (FlxG.width / 4), offsetSec, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4) * 3, 0xFFF9393F));
-					add(buttonExtra2 = createHint(Std.int(FlxG.width / 2), offsetFir, Std.int(FlxG.width / 2), Std.int(FlxG.height / 4), 0xA6FF00));
-					add(buttonExtra  = createHint(0, offsetFir, Std.int(FlxG.width / 2), Std.int(FlxG.height / 4), 0xFF0066FF));
+					add(buttonLeft   = createHint(0, offsetSec, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4) * 3, 0xFFC24B99, 'LEFT'));
+					add(buttonDown   = createHint(FlxG.width / 4, offsetSec, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4) * 3, 0xFF00FFFF, 'DOWN'));
+					add(buttonUp     = createHint(FlxG.width / 2, offsetSec, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4) * 3, 0xFF12FA05, 'UP'));
+					add(buttonRight  = createHint((FlxG.width / 2) + (FlxG.width / 4), offsetSec, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4) * 3, 0xFFF9393F, 'RIGHT'));
+					add(buttonExtra2 = createHint(Std.int(FlxG.width / 2), offsetFir, Std.int(FlxG.width / 2), Std.int(FlxG.height / 4), 0xA6FF00, 'G'));
+					add(buttonExtra  = createHint(0, offsetFir, Std.int(FlxG.width / 2), Std.int(FlxG.height / 4), 0xFF0066FF, 'S'));
 			}
 		}
 
@@ -172,20 +172,39 @@ class Hitbox extends MobileInputManager implements IMobileControls
 		}
 	}
 
-	private function createHint(X:Float, Y:Float, Width:Int, Height:Int, Color:Int = 0xFFFFFF):TouchButton
+	private function createHint(X:Float, Y:Float, Width:Int, Height:Int, Color:Int = 0xFFFFFF, ?ArrowGraphic:String = null):TouchButton
 	{
+		var isSonicArrows:Bool = (ClientPrefs.data.hitboxType == "Sonic (Arrows)");
 		var hint = new TouchButton(X, Y);
 		hint.statusAlphas = [];
 		hint.statusIndicatorType = NONE;
 		hint.loadGraphic(createHintGraphic(Width, Height));
 
-		hint.label = new FlxSprite();
+		var labelSpr = new FlxSprite();
 		hint.labelStatusDiff = (ClientPrefs.data.hitboxType != "Hidden") ? ClientPrefs.data.controlsAlpha : 0.00001;
-		hint.label.loadGraphic(createHintGraphic(Width, Math.floor(Height * 0.035), true));
-		if (ClientPrefs.data.hitboxPos)
-			hint.label.offset.y -= (hint.height - hint.label.height) / 2;
+		if (isSonicArrows && ArrowGraphic != null)
+		{
+			labelSpr.loadGraphic(Paths.image('touchpad/$ArrowGraphic', "mobile"));
+			var iconSize:Int = Std.int(Math.min(Math.min(Width * 0.42, Height * 0.30), 116));
+			labelSpr.setGraphicSize(iconSize, iconSize);
+			labelSpr.updateHitbox();
+			hint.label = labelSpr;
+			var edgePad:Float = 28;
+			var verticalShift:Float = Math.max(0, (hint.height - hint.label.height) / 2 - edgePad);
+			if (ClientPrefs.data.hitboxPos)
+				hint.label.offset.y -= verticalShift;
+			else
+				hint.label.offset.y += verticalShift;
+		}
 		else
-			hint.label.offset.y += (hint.height - hint.label.height) / 2;
+		{
+			labelSpr.loadGraphic(createHintGraphic(Width, Math.floor(Height * 0.035), true));
+			hint.label = labelSpr;
+			if (ClientPrefs.data.hitboxPos)
+				hint.label.offset.y -= (hint.height - hint.label.height) / 2;
+			else
+				hint.label.offset.y += (hint.height - hint.label.height) / 2;
+		}
 
 		if (ClientPrefs.data.hitboxType != "Hidden")
 		{
@@ -207,10 +226,20 @@ class Hitbox extends MobileInputManager implements IMobileControls
 					onComplete: (twn:FlxTween) -> hintTween = null
 				});
 
-				hintLaneTween = FlxTween.tween(hint.label, {alpha: 0.00001}, ClientPrefs.data.controlsAlpha / 10, {
-					ease: FlxEase.circInOut,
-					onComplete: (twn:FlxTween) -> hintTween = null
-				});
+				if (isSonicArrows)
+				{
+					hintLaneTween = FlxTween.tween(hint.label, {alpha: Math.min(1.0, ClientPrefs.data.controlsAlpha + 0.35)}, 0.03, {
+						ease: FlxEase.circOut,
+						onComplete: (twn:FlxTween) -> hintLaneTween = null
+					});
+				}
+				else
+				{
+					hintLaneTween = FlxTween.tween(hint.label, {alpha: 0.00001}, ClientPrefs.data.controlsAlpha / 10, {
+						ease: FlxEase.circInOut,
+						onComplete: (twn:FlxTween) -> hintLaneTween = null
+					});
+				}
 			}
 
 			hint.onOut.callback = hint.onUp.callback = function()
@@ -230,7 +259,7 @@ class Hitbox extends MobileInputManager implements IMobileControls
 
 				hintLaneTween = FlxTween.tween(hint.label, {alpha: ClientPrefs.data.controlsAlpha}, ClientPrefs.data.controlsAlpha / 100, {
 					ease: FlxEase.circInOut,
-					onComplete: (twn:FlxTween) -> hintTween = null
+					onComplete: (twn:FlxTween) -> hintLaneTween = null
 				});
 			}
 		}
@@ -275,6 +304,16 @@ class Hitbox extends MobileInputManager implements IMobileControls
 			shape.graphics.lineStyle(10, 0xFFFFFF, 1);
 			shape.graphics.drawRect(0, 0, Width, Height);
 			shape.graphics.endFill();
+		}
+		else if (ClientPrefs.data.hitboxType == "Sonic (Arrows)")
+		{
+			var matrix:Matrix = new Matrix();
+			matrix.createGradientBox(Width, Height, Math.PI / 2, 0, 0);
+			shape.graphics.beginGradientFill(LINEAR, [0xFFFFFF, 0xFFFFFF], [0.08, 0.85], [0, 255], matrix, PAD, RGB, 0);
+			shape.graphics.drawRoundRect(4, 4, Width - 8, Height - 8, 20, 20);
+			shape.graphics.endFill();
+			shape.graphics.lineStyle(6, 0xFFFFFF, 0.95);
+			shape.graphics.drawRoundRect(4, 4, Width - 8, Height - 8, 20, 20);
 		}
 		else // if (ClientPrefs.data.hitboxType == 'Gradient')
 		{

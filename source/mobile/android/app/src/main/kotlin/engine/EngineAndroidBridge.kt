@@ -130,7 +130,7 @@ object EngineAndroidBridge {
 		val formattedReport = buildString {
 			appendLine("Time: $timestamp")
 			appendLine("Package: ${context.packageName}")
-			appendLine("Source: Plus Engine Haxe crash handler")
+			appendLine("Source: Requiem Engine Haxe crash handler")
 			if (!title.isNullOrBlank()) appendLine("Title: $title")
 			appendLine()
 			appendLine(report ?: "No Haxe crash report was provided.")
@@ -156,7 +156,7 @@ object EngineAndroidBridge {
 			} catch (_: InterruptedException) {
 			}
 			Process.killProcess(gamePid)
-		}, "PlusEngine-crash-exit").apply {
+		}, "RequiemEngine-crash-exit").apply {
 			isDaemon = false
 			start()
 		}

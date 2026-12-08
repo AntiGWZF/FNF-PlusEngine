@@ -16,17 +16,17 @@ import mobile.backend.PsychJNI;
 	public var hitboxPos:Bool = true; // hitbox extra button position option
 	public var dynamicColors:Bool = true; // yes cause its cool -Karim
 	public var controlsAlpha:Float = FlxG.onMobile ? 0.6 : 0;
-	public var showTouchPointer:Bool = true; // show touch pointer indicator (like Android dev option)
-	public var showMobileDebugButtons:Bool = true; // show the trace/mod-state buttons on mobile
+	public var showTouchPointer:Bool = false; // show touch pointer indicator (like Android dev option)
+	public var showMobileDebugButtons:Bool = false; // show the trace/mod-state buttons on mobile
 	public var mobileScrollSensitivity:Float = 1.0; // Touch menu swipe response multiplier
 	public var mobileReceptorAlign:Bool = false; // Align receptors with hitbox lanes (mobile only, may break scripts)
-	public var hitboxType:String = "Gradient";
+	public var hitboxType:String = "Sonic (Arrows)";
 
 	// Window / platform
 	public var screensaver:Bool = false;
 	public var infinityDisplay:Bool = false; // Extend viewport vertically for modern screens while keeping game at 16:9
 	#if android
-	public var storageType:String = "EXTERNAL_DATA";
+	public var storageType:String = "EXTERNAL";
 	public var showAndroidLauncher:Bool = true;
 	public var androidLauncherAutoStart:Bool = false;
 	#end
@@ -142,7 +142,7 @@ import mobile.backend.PsychJNI;
 	public var arrowPaths:Bool = false; // Renders arrow trajectory lines (performance intensive)
 	public var styledPaths:Bool = false; // Applies colors/transparency to arrow paths
 	public var pathBounds:Int = 300; // Pixels beyond screen to render paths (0-1000)
-	public var optimizeHolds:Bool = false; // Optimizes hold rendering (not recommended for complex modcharts)
+	public var optimizeHolds:Bool = #if android true #else false #end; // Optimizes hold rendering (major FPS gain on mobile)
 	public var holdsBehindStrum:Bool = false; // Renders sustains behind strum line
 	public var holdEndScale:Float = 1.0; // Scale multiplier for hold note endings (0.1-3.0)
 	public var holdCache:Bool = true; // Hold graphics cache for performance
@@ -173,18 +173,18 @@ import mobile.backend.PsychJNI;
 
 	// Menus / audio / misc
 	public var showWatermark:Bool = false;
-	public var titleIntroVideo:Bool = true;
+	public var titleIntroVideo:Bool = false;
 	public var autoPause:Bool = true;
 	#if (cpp && windows)
 	public var instantWindowClose:Bool = true;
 	#end
 	public var menuAccentColor:String = 'Purple';
-	public var menuAccentColorCustom:Int = 0xFF6F52D8;
-	public var menuDarkTheme:Bool = false;
-	public var menuThemeMode:String = 'Light';
+	public var menuAccentColorCustom:Int = 0xFF9B4DFF;
+	public var menuDarkTheme:Bool = true;
+	public var menuThemeMode:String = 'Dark';
 	public var pauseMusic:String = 'Tea Time';
-	public var checkForUpdates:Bool = true;
-	public var comboStacking:Bool = true;
+	public var checkForUpdates:Bool = false;
+	public var comboStacking:Bool = #if android false #else true #end;
 	public var discordRPC:Bool = true;
 	public var language:String = 'en-US';
 	public var dynamicCombo:Bool = false;
@@ -359,9 +359,9 @@ class ClientPrefs
 			{
 				data.storageType = switch (storedType)
 				{
-					case 'EXTERNAL': 'EXTERNAL';
 					case 'INTERNAL', 'EXTERNAL_DATA': 'INTERNAL';
-					default: 'INTERNAL';
+					case 'EXTERNAL': 'EXTERNAL';
+					default: 'EXTERNAL';
 				};
 			}
 		}

@@ -1814,8 +1814,7 @@ class PlayState extends MusicBeatState
 
 	function versionLabel():String
 	{
-		var value:String = Language.getPhrase('playstate.hud.version', '{1} ({2}) - Plus Engine v{3}',
-			[SONG.song, Difficulty.getString(), MainMenuState.plusEngineVersion]);
+		var value:String = '${SONG.song} (${Difficulty.getString()}) - Requiem Engine v1.0';
 		if(BuildInfo.githubDevBuild && BuildInfo.commit.length > 0)
 			value += ' #' + BuildInfo.shortCommit();
 		return value;

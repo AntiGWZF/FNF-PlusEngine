@@ -73,6 +73,16 @@ class MobileData
 			]
 		});
 
+		// SPLIT_PAD (Sonic.exe Unofficial dual-thumb layout: Left+Down on left, Up+Right on right)
+		dpadModes.set('SPLIT_PAD', {
+			buttons: [
+				{button: 'buttonLeft', graphic: 'left', x: 28, y: 556, color: '0xFFC24B99'},
+				{button: 'buttonDown', graphic: 'down', x: 184, y: 556, color: '0xFF00FFFF'},
+				{button: 'buttonUp', graphic: 'up', x: 970, y: 556, color: '0xFF12FA05'},
+				{button: 'buttonRight', graphic: 'right', x: 1126, y: 556, color: '0xFFF9393F'}
+			]
+		});
+
 		// LEFT_RIGHT
 		dpadModes.set('LEFT_RIGHT', {
 			buttons: [

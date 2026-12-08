@@ -232,7 +232,9 @@ class EngineLauncherActivity : ComponentActivity() {
 	}
 
 	private fun getPublicEngineDirectory(): File {
-		return File(getSharedStorageRoot(), ".PlusEngine")
+		val dir = File(getSharedStorageRoot(), "RequiemEngine")
+		File(dir, "mods").mkdirs()
+		return dir
 	}
 
 	private fun openFolderInFiles(folder: File) {
@@ -447,9 +449,9 @@ class EngineLauncherActivity : ComponentActivity() {
 
 	private fun checkForUpdates() {
 		updateState = updateState.copy(status = getString(R.string.plus_launcher_checking), checking = true)
-		thread(name = "PlusUpdateCheck") {
+		thread(name = "RequiemUpdateCheck") {
 			val result = runCatching {
-				val remoteVersion = readText("https://raw.githubusercontent.com/Psych-Plus-Team/FNF-PlusEngine/refs/heads/main/gitVersion.txt")
+				val remoteVersion = readText("https://raw.githubusercontent.com/AntiGWZF/FNF-PlusEngine/refs/heads/main/gitVersion.txt")
 					.lineSequence()
 					.firstOrNull()
 					.orEmpty()
@@ -477,7 +479,7 @@ class EngineLauncherActivity : ComponentActivity() {
 	}
 
 	private fun findLatestApkUrl(): String? {
-		val json = JSONObject(readText("https://api.github.com/repos/Psych-Plus-Team/FNF-PlusEngine/releases/latest"))
+		val json = JSONObject(readText("https://api.github.com/repos/AntiGWZF/FNF-PlusEngine/releases/latest"))
 		val assets = json.optJSONArray("assets") ?: return null
 		for (i in 0 until assets.length()) {
 			val asset = assets.optJSONObject(i) ?: continue
@@ -493,7 +495,7 @@ class EngineLauncherActivity : ComponentActivity() {
 			connectTimeout = 8000
 			readTimeout = 10000
 			requestMethod = "GET"
-			setRequestProperty("User-Agent", "PlusEngine-AndroidLauncher/${BuildConfig.VERSION_NAME}")
+			setRequestProperty("User-Agent", "RequiemEngine-AndroidLauncher/${BuildConfig.VERSION_NAME}")
 		}
 		return connection.inputStream.bufferedReader().use { it.readText() }
 	}
@@ -520,10 +522,10 @@ class EngineLauncherActivity : ComponentActivity() {
 			return
 		}
 
-		val fileName = "PlusEngine-${updateState.latestVersion.ifBlank { "latest" }}.apk"
+		val fileName = "RequiemEngine-${updateState.latestVersion.ifBlank { "latest" }}.apk"
 		val request = DownloadManager.Request(Uri.parse(url))
 			.setTitle(fileName)
-			.setDescription("Plus Engine")
+			.setDescription("Requiem Engine")
 			.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
 			.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
 			.setAllowedOverMetered(true)
@@ -576,7 +578,7 @@ class EngineLauncherActivity : ComponentActivity() {
 
 	private fun openGithub() {
 		runCatching {
-			startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Psych-Plus-Team/FNF-PlusEngine")))
+			startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/AntiGWZF/FNF-PlusEngine")))
 		}
 	}
 

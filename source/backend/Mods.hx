@@ -24,7 +24,7 @@ class Mods
 {
 	static public var currentModDirectory:String = '';
 	static public var launchedMod:String = null;
-	public static inline var DEFAULT_WINDOW_TITLE:String = "Friday Night Funkin': Plus Engine";
+	public static inline var DEFAULT_WINDOW_TITLE:String = "Friday Night Funkin': Requiem Engine";
 	public static inline var BASE_GAME_MOD_FOLDER:String = "Friday Night Funkin";
 	public static inline var BASE_GAME_LOCAL_FOLDER:String = "base_game";
 	public static final ignoreModFolders:Array<String> = [

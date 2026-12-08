@@ -10,11 +10,11 @@ on:
       build_linux:
         description: "Build Linux x64"
         type: boolean
-        default: true
+        default: false
       build_wayland:
         description: "Build Linux x64 with native Wayland"
         type: boolean
-        default: true
+        default: false
       build_android:
         description: "Build Android"
         type: boolean
@@ -22,27 +22,27 @@ on:
       build_windows:
         description: "Build Windows x64"
         type: boolean
-        default: true
+        default: false
       build_macos_arm64:
         description: "Build macOS ARM64"
         type: boolean
-        default: true
+        default: false
       build_macos_intel:
         description: "Build macOS Intel"
         type: boolean
-        default: true
+        default: false
       build_ios:
         description: "Build iOS"
         type: boolean
-        default: true
+        default: false
       publish_all:
         description: "Publish to all platforms (dev build)"
         type: boolean
-        default: true
+        default: false
       dev_build:
         description: "Show GitHub commit build info in-game"
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: read
@@ -70,19 +70,15 @@ jobs:
       - id: set_outputs
         run: |
           if [[ "${{ github.event_name }}" == "push" ]] || [[ "${{ github.event_name }}" == "pull_request" ]]; then
-            echo "build_linux=true" >> $GITHUB_OUTPUT
-            echo "build_wayland=true" >> $GITHUB_OUTPUT
+            echo "build_linux=false" >> $GITHUB_OUTPUT
+            echo "build_wayland=false" >> $GITHUB_OUTPUT
             echo "build_android=true" >> $GITHUB_OUTPUT
-            echo "build_windows=true" >> $GITHUB_OUTPUT
-            echo "build_macos_arm64=true" >> $GITHUB_OUTPUT
-            echo "build_macos_intel=true" >> $GITHUB_OUTPUT
-            echo "build_ios=true" >> $GITHUB_OUTPUT
-            echo "publish_all=true" >> $GITHUB_OUTPUT
-            if [[ "${{ github.ref_name }}" == "dev" ]]; then
-              echo "dev_build=true" >> $GITHUB_OUTPUT
-            else
-              echo "dev_build=false" >> $GITHUB_OUTPUT
-            fi
+            echo "build_windows=false" >> $GITHUB_OUTPUT
+            echo "build_macos_arm64=false" >> $GITHUB_OUTPUT
+            echo "build_macos_intel=false" >> $GITHUB_OUTPUT
+            echo "build_ios=false" >> $GITHUB_OUTPUT
+            echo "publish_all=false" >> $GITHUB_OUTPUT
+            echo "dev_build=false" >> $GITHUB_OUTPUT
           else
             echo "build_linux=${{ github.event.inputs.build_linux }}" >> $GITHUB_OUTPUT
             echo "build_wayland=${{ github.event.inputs.build_wayland }}" >> $GITHUB_OUTPUT

@@ -187,7 +187,7 @@ class CustomFadeTransition extends MusicBeatSubstate
 		iconSprite.scale.set(0.5, 0.5);
 		iconSprite.screenCenter();
 
-		waterMark = new FlxText(0, height - 140, 300, 'Plus Engine\nv${MainMenuState.plusEngineVersion}', 32);
+		waterMark = new FlxText(0, height - 140, 340, 'Requiem Engine\nv1.0', 32);
 		waterMark.x = (width - waterMark.width) / 2;
 		waterMark.setFormat(Paths.font('NotoSans-Medium.ttf'), 32, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		waterMark.scrollFactor.set();

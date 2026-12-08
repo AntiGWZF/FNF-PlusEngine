@@ -80,6 +80,8 @@ class BaseMusicBeatState extends FlxState
 			case 3:
 				mobileControls = new Hitbox(extraMode);
 			case 4:
+				mobileControls = new TouchPad('SPLIT_PAD', 'NONE', extraMode);
+			case 5:
 				mobileControls = new Hitbox(NONE, true);
 		}
 

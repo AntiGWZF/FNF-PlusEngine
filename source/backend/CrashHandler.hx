@@ -23,7 +23,7 @@ class CrashHandler
 	private static final MAX_RECENT_TRACE_LINES:Int = 100;
 	private static var recentTraceLines:Array<String> = [];
 	// Help link/repository to display in the event of a crash
-	public static final HELP_LINK:String = "https://github.com/Psych-Plus-Team/FNF-PlusEngine";
+	public static final HELP_LINK:String = "https://github.com/AntiGWZF/FNF-PlusEngine";
 
 	// Fun error messages for null references
 	static final NULL_ERROR_MESSAGES:Array<String> = [
@@ -307,7 +307,7 @@ class CrashHandler
 	{
 		try
 		{
-			return lime.system.JNI.createStaticMethod('com/leninasto/plusengine/EngineAndroidBridge', 'showHaxeCrash',
+			return lime.system.JNI.createStaticMethod('com/antigwzf/requiemengine/EngineAndroidBridge', 'showHaxeCrash',
 				'(Ljava/lang/String;Ljava/lang/String;)Z', false, true)(title, message);
 		}
 		catch (e:Dynamic)

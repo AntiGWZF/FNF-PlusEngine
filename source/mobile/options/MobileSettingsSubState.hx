@@ -11,7 +11,7 @@ import mobile.backend.PsychJNI;
 class MobileSettingsSubState extends BaseOptionsMenu
 {
 	final exControlTypes:Array<String> = ["NONE", "SINGLE", "DOUBLE"];
-	final hintOptions:Array<String> = ["No Gradient", "No Gradient (Old)", "Gradient", "Hidden"];
+	final hintOptions:Array<String> = ["Sonic (Arrows)", "Gradient", "No Gradient", "No Gradient (Old)", "Hidden"];
 	final fpsCounterOptions:Array<String> = [
 		'Hidden',
 		'Visible No Background',

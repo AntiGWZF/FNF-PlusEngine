@@ -304,14 +304,14 @@ jobs:
             find export -maxdepth 6 -type f | sort | tail -n 200
             exit 1
           fi
-          cp "$apk_path" "dist/FNF-PlusEngine-android.apk"
+          cp "$apk_path" "dist/RequiemEngine-android.apk"
 
       - name: Upload artifact
         if: inputs.target == 'build_android'
         uses: actions/upload-artifact@v7
         with:
-          name: android-artifact
-          path: dist/FNF-PlusEngine-android.apk
+          name: RequiemEngine-android
+          path: dist/RequiemEngine-android.apk
           if-no-files-found: error
           compression-level: 0
 

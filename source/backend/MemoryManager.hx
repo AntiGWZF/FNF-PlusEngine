@@ -444,7 +444,7 @@ class MemoryManager
 	 * Runs an automatic cleanup if memory usage exceeds the specified threshold
 	 * @param thresholdMB Threshold in MB (default 500MB)
 	 */
-	public static function autoMonitor(thresholdMB:Float = 500):Void
+	public static function autoMonitor(thresholdMB:Float = 380):Void
 	{
 		#if android
 		var currentMemory:Float = getMemoryUsage();

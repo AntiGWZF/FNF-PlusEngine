@@ -463,8 +463,8 @@ class TitleState extends MusicBeatState
 
 		if (swagGoodArray.length == 0)
 			swagGoodArray.push([
-				Language.getPhrase('states.title.intro.fallback_first', 'Psych Engine'),
-				Language.getPhrase('states.title.intro.fallback_second', 'Plus Engine')
+				Language.getPhrase('states.title.intro.fallback_first', 'Requiem Engine'),
+				Language.getPhrase('states.title.intro.fallback_second', 'Psych 1.0.4 Mobile')
 			]);
 
 		return swagGoodArray;
@@ -737,7 +737,7 @@ class TitleState extends MusicBeatState
 				case 3:
 					createCoolText([Language.getPhrase('states.title.intro.psych_continued_by', 'Psych Continued by'), 'Autistic Lulu'], 80);
 				case 4:
-					createCoolText([Language.getPhrase('states.title.intro.plus_engine_by', 'Plus Engine by'), 'Lenin Asto'], 250);
+					createCoolText(['Requiem Engine by', 'AntiGWZF'], 250);
 				case 5:
 					deleteCoolText();
 				case 6:

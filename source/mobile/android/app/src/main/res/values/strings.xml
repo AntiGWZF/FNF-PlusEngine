@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="plus_launcher_recovery_title">Recovery</string>
-	<string name="plus_launcher_title">Plus Engine Launcher</string>
+	<string name="plus_launcher_title">Requiem Engine Launcher</string>
 	<string name="plus_launcher_subtitle">Choose how you want to start the engine.</string>
 	<string name="plus_launcher_start_game">Start game</string>
 	<string name="plus_launcher_startup">Startup</string>
@@ -11,7 +11,7 @@
 	<string name="plus_launcher_auto_start_desc">When enabled, the launcher starts the engine automatically after 3 seconds.</string>
 	<string name="plus_launcher_files">Files</string>
 	<string name="plus_launcher_open_data">Open /data</string>
-	<string name="plus_launcher_open_external">Open /external</string>
+	<string name="plus_launcher_open_external">Open /RequiemEngine</string>
 	<string name="plus_launcher_permissions">Engine permissions</string>
 	<string name="plus_launcher_open_settings">Open settings</string>
 	<string name="plus_launcher_request_permissions">Request permissions</string>
@@ -44,7 +44,7 @@
 	<string name="plus_launcher_game_data">Game data</string>
 	<string name="plus_launcher_mods">Mods</string>
 	<string name="plus_launcher_apk">APK</string>
-	<string name="plus_crash_title">Plus Engine stopped</string>
+	<string name="plus_crash_title">Requiem Engine stopped</string>
 	<string name="plus_crash_subtitle">You can reopen the game or close this screen.</string>
 	<string name="plus_crash_restart">Back to launcher</string>
 	<string name="plus_crash_close">Close</string>
@@ -55,5 +55,5 @@
 	<string name="plus_crash_hide_recent_logs">Hide recent traces / logs</string>
 	<string name="plus_crash_empty">No crash report was written. The app stopped before Android could save the details.</string>
 	<string name="plus_crash_send_logs">Send logs to the creator</string>
-	<string name="plus_crash_share_subject">Plus Engine crash report</string>
+	<string name="plus_crash_share_subject">Requiem Engine crash report</string>
 </resources>

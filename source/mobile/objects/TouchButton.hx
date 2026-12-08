@@ -627,7 +627,7 @@ class ButtonBrightnessShader extends FlxShader
 			return color = laColor;
 		}
 		hasColorTransform.value = hasTransform.value = [true];
-		colorMultiplier.value = [laColor.redFloat, laColor.blueFloat, laColor.greenFloat, laColor.alphaFloat];
+		colorMultiplier.value = [laColor.redFloat, laColor.greenFloat, laColor.blueFloat, laColor.alphaFloat];
 		return color = laColor;
 	}
 }

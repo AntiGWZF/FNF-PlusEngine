@@ -16,7 +16,7 @@ class AndroidNative
 			// The bridge always marshals this call to Android's UI thread. Sending it
 			// through ThreadUtil could leave the dialog queued behind unrelated work
 			// and reported success even when that worker later failed.
-			return JNI.createStaticMethod('com/leninasto/plusengine/EngineAndroidBridge', 'showAlert',
+			return JNI.createStaticMethod('com/antigwzf/requiemengine/EngineAndroidBridge', 'showAlert',
 				'(Ljava/lang/String;Ljava/lang/String;)Z', false, true)(title, message);
 		}
 		catch(e:Dynamic)
@@ -46,7 +46,7 @@ class AndroidNative
 		return false;
 	}
 
-	public static function showNotification(title:String, message:String, ?channelID:String = 'plus_engine', ?channelName:String = 'Plus Engine', ?id:Int = 1):Bool
+	public static function showNotification(title:String, message:String, ?channelID:String = 'requiem_engine', ?channelName:String = 'Requiem Engine', ?id:Int = 1):Bool
 	{
 		#if android
 		try

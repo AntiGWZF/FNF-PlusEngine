@@ -9,7 +9,7 @@ import flixel.ui.FlxButton as UIButton;
 
 class MobileControlSelectSubState extends MusicBeatSubstate
 {
-	var options:Array<String> = ['Pad-Right', 'Pad-Left', 'Pad-Custom', 'Hitbox'];
+	var options:Array<String> = ['Pad-Right', 'Pad-Left', 'Pad-Custom', 'Hitbox', 'Pad-Split'];
 	var control:MobileControls;
 	var leftArrow:FlxSprite;
 	var rightArrow:FlxSprite;
@@ -246,15 +246,15 @@ class MobileControlSelectSubState extends MusicBeatSubstate
 		if (curOption >= options.length)
 			curOption = 0;
 
-		switch (curOption)
+		switch (options[curOption])
 		{
-			case 0 | 1 | 3:
+			case 'Pad-Right' | 'Pad-Left' | 'Hitbox' | 'Pad-Split':
 				reset.visible = false;
 				changeControls();
-			case 2:
+			case 'Pad-Custom':
 				reset.visible = true;
 				changeControls();
-			case 5:
+			case 'Pad-Extra':
 				reset.visible = true;
 				changeControls(0, true);
 				control.touchPad.forEachAlive((button:TouchButton) ->

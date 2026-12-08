@@ -66,9 +66,9 @@ class PsychJNI #if (lime >= "8.0.0") implements JNISafety #end
 	@:noCompletion private static var manualBackButton_jni:Dynamic = JNI.createStaticMethod('org/libsdl/app/SDLActivity', 'manualBackButton', '()V');
 	@:noCompletion private static var setActivityTitle_jni:Dynamic = JNI.createStaticMethod('org/libsdl/app/SDLActivity', 'setActivityTitle',
 		'(Ljava/lang/String;)Z');
-	@:noCompletion private static var setLauncherPrefs_jni:Dynamic = JNI.createStaticMethod('com/leninasto/plusengine/EngineAndroidBridge',
+	@:noCompletion private static var setLauncherPrefs_jni:Dynamic = JNI.createStaticMethod('com/antigwzf/requiemengine/EngineAndroidBridge',
 		'setLauncherPrefs', '(ZZ)V');
-	@:noCompletion private static var getLauncherPrefs_jni:Dynamic = JNI.createStaticMethod('com/leninasto/plusengine/EngineAndroidBridge',
+	@:noCompletion private static var getLauncherPrefs_jni:Dynamic = JNI.createStaticMethod('com/antigwzf/requiemengine/EngineAndroidBridge',
 		'getLauncherPrefs', '()Ljava/lang/String;');
 }
 #end
