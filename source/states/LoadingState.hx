@@ -632,6 +632,17 @@ class LoadingState extends MusicBeatState
 
 	static function getNextState(target:FlxState, stopMusic = false, intrusive:Bool = true):FlxState
 	{
+		#if android
+		var hasPendingChartAndroid:Bool = pendingChartName != null && PlayState.SONG == null;
+		loadNextDirectory();
+		if (hasPendingChartAndroid)
+			prepareToSong();
+		if (stopMusic && FlxG.sound.music != null)
+			FlxG.sound.music.stop();
+		FlxTransitionableState.skipNextTransIn = true;
+		return target;
+		#end
+
 		var hasPendingChart:Bool = pendingChartName != null && PlayState.SONG == null;
 		#if !SHOW_LOADING_SCREEN
 		if (!hasPendingChart)
@@ -779,6 +790,54 @@ class LoadingState extends MusicBeatState
 
 	public static function prepareToSong()
 	{
+		#if android
+		imagesToPrepare = [];
+		soundsToPrepare = [];
+		musicToPrepare = [];
+		songsToPrepare = [];
+		atlasesToPrepare = [];
+		loaded = 0;
+		loadMax = 0;
+		initialThreadCompleted = true;
+		isIntrusive = false;
+		songLoadError = null;
+		if (PlayState.SONG == null && pendingChartName != null)
+		{
+			try
+			{
+				Song.loadFromJson(pendingChartName, pendingChartFolder);
+			}
+			catch (err:Dynamic)
+			{
+				trace('ERROR! while loading chart on Android: $err');
+				songLoadError = Std.string(err);
+			}
+			pendingChartName = null;
+			pendingChartFolder = null;
+		}
+		if (PlayState.SONG != null)
+		{
+			try
+			{
+				var folder:String = Paths.formatToSongPath(Song.loadedSongName);
+				if (PlayState.SONG.stage == null || PlayState.SONG.stage.length < 1)
+					PlayState.SONG.stage = StageData.vanillaSongStage(folder);
+				var stageData:StageFile = StageData.getStageFile(PlayState.SONG.stage);
+				var stageDirectory:String = stageData != null && stageData.directory != null ? stageData.directory.trim() : '';
+				if (stageDirectory.length == 0)
+					stageDirectory = StageData.DEFAULT_STAGE_DIRECTORY;
+				if (Paths.currentLevel != stageDirectory)
+					Paths.setCurrentLevel(stageDirectory);
+				SongLoadPlan.prepare(PlayState.SONG);
+			}
+			catch (err:Dynamic)
+			{
+				trace('ERROR! while preparing stage/plan on Android: $err');
+			}
+		}
+		return;
+		#end
+
 		if (hasPendingTasks())
 			throw 'A song load is already running';
 		if (threadPool != null)

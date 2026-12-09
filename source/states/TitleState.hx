@@ -70,6 +70,12 @@ class TitleState extends MusicBeatState
 	public var canSkip:Bool = true;
 	var introVideo:VideoSprite;
 	var waitingForIntroVideo:Bool = false;
+	var isRequiemTitle:Bool = false;
+	var requiemBg:FlxSprite;
+	var requiemPrompt:FlxText;
+	var requiemBaseLogoY:Float = 0;
+	var requiemBaseScale:Float = 1;
+	var requiemFloatTime:Float = 0;
 
 	override public function create():Void
 	{
@@ -239,6 +245,72 @@ class TitleState extends MusicBeatState
 		loadJsonData();
 		#if TITLE_SCREEN_EASTER_EGG easterEggData(); #end
 		Conductor.bpm = musicBPM;
+
+		var hasCustomModTitle:Bool = false;
+		#if MODS_ALLOWED
+		if (Mods.currentModDirectory != null && Mods.currentModDirectory.length > 0)
+			hasCustomModTitle = sys.FileSystem.exists(Paths.modsImages('logoBumpin')) || sys.FileSystem.exists(Paths.modsImages('gfDanceTitle'));
+		#end
+		var reqLogoGraph:FlxGraphic = !hasCustomModTitle ? Paths.image('requiemLogo') : null;
+		isRequiemTitle = (reqLogoGraph != null);
+
+		if (isRequiemTitle)
+		{
+			var darkBase = new FlxSprite().makeGraphic(1, 1, 0xFF0B0514);
+			darkBase.scale.set(FlxG.width, FlxG.height);
+			darkBase.updateHitbox();
+			add(darkBase);
+
+			var bgGraph = Paths.image('menuDesat');
+			if (bgGraph != null)
+			{
+				requiemBg = new FlxSprite().loadGraphic(bgGraph);
+				requiemBg.antialiasing = ClientPrefs.data.antialiasing;
+				requiemBg.setGraphicSize(Std.int(FlxG.width * 1.08));
+				requiemBg.updateHitbox();
+				requiemBg.screenCenter();
+				requiemBg.color = 0xFF42146E;
+				requiemBg.alpha = 0.44;
+				add(requiemBg);
+			}
+
+			logoBl = new FlxSprite(0, 0).loadGraphic(reqLogoGraph);
+			logoBl.antialiasing = ClientPrefs.data.antialiasing;
+			logoBl.setGraphicSize(Std.int(Math.min(760, FlxG.width * 0.60)));
+			logoBl.updateHitbox();
+			logoBl.screenCenter(X);
+			logoBl.y = (FlxG.height - logoBl.height) * 0.5 - 42;
+			requiemBaseLogoY = logoBl.y;
+			requiemBaseScale = logoBl.scale.x;
+			add(logoBl);
+
+			requiemPrompt = new FlxText(0, FlxG.height - 134, FlxG.width, #if mobile 'TAP SCREEN TO START' #else 'PRESS ENTER TO START' #end, 34);
+			requiemPrompt.setFormat(Paths.font('vcr.ttf'), 34, 0xFFFFE49E, CENTER, FlxTextBorderStyle.OUTLINE, 0xFF19072A);
+			requiemPrompt.borderSize = 3;
+			add(requiemPrompt);
+
+			var verBadge = new FlxText(0, FlxG.height - 42, FlxG.width, 'REQUIEM ENGINE v1.0   //   PSYCH 1.0.4', 18);
+			verBadge.setFormat(Paths.font('vcr.ttf'), 18, 0xFFC8A8F0, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+			verBadge.borderSize = 1.5;
+			add(verBadge);
+
+			titleText = new FlxSprite(-9999, -9999).makeGraphic(1, 1, FlxColor.TRANSPARENT);
+			titleText.visible = false;
+			add(titleText);
+
+			blackScreen = new FlxSprite().makeGraphic(1, 1, FlxColor.BLACK);
+			blackScreen.visible = false;
+			credTextShit = new Alphabet(0, 0, "", true);
+			credTextShit.visible = false;
+			ngSpr = new FlxSprite().makeGraphic(1, 1, FlxColor.TRANSPARENT);
+			ngSpr.visible = false;
+
+			initialized = true;
+			forceShowIntro = false;
+			skippedIntro = true;
+			FlxG.camera.flash(0x886A28B8, 0.45);
+			return;
+		}
 
 		logoBl = new FlxSprite(logoPosition.x, logoPosition.y);
 		logoBl.frames = Paths.getSparrowAtlas('logoBumpin');
@@ -555,7 +627,16 @@ class TitleState extends MusicBeatState
 
 			if (initialized && !transitioning && skippedIntro)
 			{
-				if (newTitle && !pressedEnter)
+				if (isRequiemTitle)
+				{
+					requiemFloatTime += elapsed;
+					if (logoBl != null)
+						logoBl.y = requiemBaseLogoY + Math.sin(requiemFloatTime * 2.2) * 10;
+					if (requiemPrompt != null && !pressedEnter)
+						requiemPrompt.alpha = 0.55 + 0.45 * Math.sin(requiemFloatTime * 4.2);
+				}
+
+				if (newTitle && !pressedEnter && !isRequiemTitle)
 				{
 					var timer:Float = titleTimer;
 					if (timer >= 1)
@@ -569,24 +650,49 @@ class TitleState extends MusicBeatState
 
 				if (pressedEnter)
 				{
-					titleText.color = FlxColor.WHITE;
-					titleText.alpha = 1;
-
-					if (titleText != null)
-						titleText.animation.play('press');
-
-					FlxG.camera.flash(ClientPrefs.data.flashing ? FlxColor.WHITE : 0x4CFFFFFF, 1);
-					FlxG.sound.play(Paths.sound('confirmMenu'), 0.7);
-
-					transitioning = true;
-					// FlxG.sound.music.stop();
-
-					new FlxTimer().start(1, function(tmr:FlxTimer)
+					if (isRequiemTitle)
 					{
-						MusicBeatState.switchState(MainMenuStateSelector.create());
-						closedState = true;
-					});
-					// FlxG.sound.play(Paths.music('titleShoot'), 0.7);
+						if (requiemPrompt != null)
+						{
+							requiemPrompt.text = 'STARTING...';
+							requiemPrompt.color = FlxColor.WHITE;
+							requiemPrompt.alpha = 1;
+						}
+						if (logoBl != null)
+						{
+							FlxTween.cancelTweensOf(logoBl.scale);
+							FlxTween.tween(logoBl.scale, {x: requiemBaseScale * 1.12, y: requiemBaseScale * 1.12}, 0.38, {ease: FlxEase.backOut});
+						}
+						FlxG.camera.flash(ClientPrefs.data.flashing ? 0xAA9B4DFF : 0x4C9B4DFF, 0.45);
+						FlxG.sound.play(Paths.sound('confirmMenu'), 0.7);
+						transitioning = true;
+						new FlxTimer().start(0.42, function(tmr:FlxTimer)
+						{
+							MusicBeatState.switchState(MainMenuStateSelector.create());
+							closedState = true;
+						});
+					}
+					else
+					{
+						titleText.color = FlxColor.WHITE;
+						titleText.alpha = 1;
+
+						if (titleText != null)
+							titleText.animation.play('press');
+
+						FlxG.camera.flash(ClientPrefs.data.flashing ? FlxColor.WHITE : 0x4CFFFFFF, 1);
+						FlxG.sound.play(Paths.sound('confirmMenu'), 0.7);
+
+						transitioning = true;
+						// FlxG.sound.music.stop();
+
+						new FlxTimer().start(1, function(tmr:FlxTimer)
+						{
+							MusicBeatState.switchState(MainMenuStateSelector.create());
+							closedState = true;
+						});
+						// FlxG.sound.play(Paths.music('titleShoot'), 0.7);
+					}
 				}
 				#if TITLE_SCREEN_EASTER_EGG
 				else if (FlxG.keys.firstJustPressed() != FlxKey.NONE)
@@ -706,7 +812,22 @@ class TitleState extends MusicBeatState
 	{
 		super.beatHit();
 
-		if (logoBl != null)
+		if (isRequiemTitle)
+		{
+			if (logoBl != null && !transitioning)
+			{
+				FlxTween.cancelTweensOf(logoBl.scale);
+				logoBl.scale.set(requiemBaseScale * 1.055, requiemBaseScale * 1.055);
+				FlxTween.tween(logoBl.scale, {x: requiemBaseScale, y: requiemBaseScale}, 0.28, {ease: FlxEase.quadOut});
+			}
+			if (requiemBg != null && !transitioning)
+			{
+				FlxTween.cancelTweensOf(requiemBg);
+				requiemBg.alpha = 0.56;
+				FlxTween.tween(requiemBg, {alpha: 0.40}, 0.32, {ease: FlxEase.quadOut});
+			}
+		}
+		else if (logoBl != null)
 			logoBl.animation.play('bump', true);
 
 		if (gfDance != null)

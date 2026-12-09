@@ -117,7 +117,14 @@ class Main extends Sprite
 		ClientPrefs.loadStorageTypeEarly();
 		StorageUtil.requestPermissions();
 		#end
-		Sys.setCwd(StorageUtil.getStorageDirectory());
+		try
+		{
+			Sys.setCwd(StorageUtil.getStorageDirectory());
+		}
+		catch (e:Dynamic)
+		{
+			trace('Failed to set CWD: $e');
+		}
 		#if android
 		backend.Language.reloadPhrases();
 		#end

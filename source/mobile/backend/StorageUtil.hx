@@ -178,7 +178,8 @@ class StorageUtil
 	private static function resolveStorageDirectory(force:Bool = false):String
 	{
 		final storageType = readStorageType();
-		final path = if (storageType == 'EXTERNAL')
+		final canUsePublic = (storageType == 'EXTERNAL') && hasRequiredPermissions();
+		final path = if (canUsePublic)
 		{
 			force ? getForcedPublicStorageDirectory() : getPublicStorageDirectory();
 		}

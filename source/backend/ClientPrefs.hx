@@ -24,10 +24,10 @@ import mobile.backend.PsychJNI;
 
 	// Window / platform
 	public var screensaver:Bool = false;
-	public var infinityDisplay:Bool = false; // Extend viewport vertically for modern screens while keeping game at 16:9
+	public var infinityDisplay:Bool = #if mobile true #else false #end; // Fill full mobile display edge-to-edge
 	#if android
 	public var storageType:String = "EXTERNAL";
-	public var showAndroidLauncher:Bool = true;
+	public var showAndroidLauncher:Bool = false;
 	public var androidLauncherAutoStart:Bool = false;
 	#end
 	public var popUpRating:Bool = true;
@@ -44,12 +44,12 @@ import mobile.backend.PsychJNI;
 
 	// FPS / runtime
 	public var showFPS:Bool = true;
-	public var vsync:Bool = false;
+	public var vsync:Bool = #if mobile true #else false #end;
 	public var fpsCounterMode:String = #if mobile 'Visible No Background' #else 'Visible with Background' #end; // FPS counter visibility/detail mode
 	public var fpsDebugLevel:Int = #if mobile 1 #else 2 #end; // Legacy FPSCounter debug level (persistent)
 	public var fpsRainbowColor:Bool = false;
 	public var fpsInterpolateColor:Bool = false;
-	public var framerate:Int = 60;
+	public var framerate:Int = #if mobile 120 #else 60 #end;
 	public var framerateMode:String = 'Psych';
 	public var uncapFramerate:Bool = false;
 	public var fpsRework:Bool = false;
@@ -102,7 +102,7 @@ import mobile.backend.PsychJNI;
 	public var antialiasing:Bool = true;
 	public var lowQuality:Bool = false;
 	public var shaders:Bool = true;
-	public var cacheOnGPU:Bool = true; // Hardware acceleration / GPU texture caching
+	public var cacheOnGPU:Bool = #if android false #else true #end; // Disabled by default on Android to avoid Mali GPU texture stalls
 	public var camZooms:Bool = true;
 	public var hideHud:Bool = false;
 	public var healthBarAlpha:Float = 1;
@@ -137,7 +137,7 @@ import mobile.backend.PsychJNI;
 	public var splashAlpha:Float = 0.6;
 	public var noteRGB:Bool = true;
 	public var colorblindMode:String = 'None';
-	public var camera3dEnabled:Bool = true; // Enables 3D camera transformations
+	public var camera3dEnabled:Bool = #if android false #else true #end; // Enables 3D camera transformations
 	public var zScale:Float = 1.0; // Z-axis depth scale (0.1-5.0)
 	public var arrowPaths:Bool = false; // Renders arrow trajectory lines (performance intensive)
 	public var styledPaths:Bool = false; // Applies colors/transparency to arrow paths
@@ -147,7 +147,7 @@ import mobile.backend.PsychJNI;
 	public var holdEndScale:Float = 1.0; // Scale multiplier for hold note endings (0.1-3.0)
 	public var holdCache:Bool = true; // Hold graphics cache for performance
 	public var holdAlphaSteps:Int = 20; // Pre-calculated alpha variants (10-30)
-	public var colMods:Bool = true; // Enables per-lane modifier calculations
+	public var colMods:Bool = #if android false #else true #end; // Enables per-lane modifier calculations
 	public var modchartDebug:Bool = false; // Shows modchart renderer stats.
 
 	// Note colors / offsets
@@ -189,14 +189,14 @@ import mobile.backend.PsychJNI;
 	public var language:String = 'en-US';
 	public var dynamicCombo:Bool = false;
 	public var resultsStateAtEnd:Bool = true;
-	public var vanillaTransition:Bool = false; // Use vanilla Psych Engine transition instead of custom
-	public var stickerTransition:Bool = true; // Show sticker transition when exit
+	public var vanillaTransition:Bool = #if android true #else false #end; // Snappy fast fade transitions on Android
+	public var stickerTransition:Bool = #if android false #else true #end; // Show sticker transition when exit
 	public var optionsMenuStyle:String = 'Plus'; // Plus, Psych
 	public var pauseCountdown:Bool = false; // Enable countdown when resuming from pause
 	public var heyIntro:Bool = false; // Boyfriend and Girlfriend do Hey! animation on countdown Go!
 	public var breakTimer:Bool = false; // Show timer when next notes are approaching
 	public var usePsychFreeplay:Bool = true; // Legacy compatibility mirror for freeplayMenuStyle
-	public var mainMenuStyle:String = 'Normal'; // Normal, Plus
+	public var mainMenuStyle:String = 'Plus'; // Normal, Plus
 	public var freeplayMenuStyle:String = 'Normal'; // Normal, Plus
 	public var cneStyleDragCharacter:Bool = false;
 	public var canDragCameraStage:Bool = true;

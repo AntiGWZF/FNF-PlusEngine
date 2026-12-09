@@ -12,8 +12,8 @@
 	</config:android>
 	<!-- Copy our custom launcher icon resources into the generated Gradle project -->
 	<assets path="android/app/src/main" rename="app/src/main" type="template" />
-	<!-- Tell lime run/test to start the public launcher activity instead of the internal game runtime activity -->
-	<config:android launch-activity=".launcher.EngineLauncherActivity" />
+	<!-- Launch straight into the game with zero intermediate launcher screen -->
+	<config:android launch-activity=".MainActivity" />
 	
 	<!-- Android Permissions -->
 	<config:android permission="android.permission.INTERNET" />

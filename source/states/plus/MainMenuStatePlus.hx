@@ -40,6 +40,8 @@ class MainMenuStatePlus extends MusicBeatState
 	var optionsCenterX:Float = 0;
 	var secondaryCenterY:Float = 0;
 	var plusLogo:FlxSprite;
+	var logoBaseScale:Float = 1;
+	var logoIsStatic:Bool = false;
 	var visualizer:FlxTypedGroup<FlxSprite>;
 	var menuBg:FlxSprite;
 	var selectionShade:FlxSprite;
@@ -68,13 +70,13 @@ class MainMenuStatePlus extends MusicBeatState
 		DiscordClient.changePresence(Language.getPhrase('states.main_menu.presence', 'In the Menus'), null);
 		#end
 
-		menuBg = new FlxSprite(-80).loadGraphic(Paths.image('menuBG'));
+		menuBg = new FlxSprite(-80).loadGraphic(Paths.image('menuDesat'));
 		menuBg.antialiasing = ClientPrefs.data.antialiasing;
 		menuBg.scrollFactor.set();
 		menuBg.setGraphicSize(Std.int(menuBg.width * 1.175));
 		menuBg.updateHitbox();
 		menuBg.screenCenter();
-		menuBg.color = FlxColor.WHITE;
+		menuBg.color = 0xFF280D42;
 		add(menuBg);
 		selectionShade = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
 		selectionShade.scrollFactor.set();
@@ -107,14 +109,25 @@ class MainMenuStatePlus extends MusicBeatState
 	function createLogo():Void
 	{
 		plusLogo = new FlxSprite();
-		plusLogo.frames = Paths.getSparrowAtlas('logoBumpin');
-		plusLogo.animation.addByPrefix('bump', 'logo bumpin', 24, false);
-		plusLogo.animation.play('bump');
+		var reqLogo = Paths.image('requiemLogo');
+		if (reqLogo != null)
+		{
+			plusLogo.loadGraphic(reqLogo);
+			logoIsStatic = true;
+		}
+		else
+		{
+			plusLogo.frames = Paths.getSparrowAtlas('logoBumpin');
+			plusLogo.animation.addByPrefix('bump', 'logo bumpin', 24, false);
+			plusLogo.animation.play('bump');
+			logoIsStatic = false;
+		}
 		plusLogo.antialiasing = ClientPrefs.data.antialiasing;
-		plusLogo.setGraphicSize(Std.int(Math.min(660, FlxG.width * 0.51)));
+		plusLogo.setGraphicSize(Std.int(Math.min(600, FlxG.width * 0.46)));
 		plusLogo.updateHitbox();
-		plusLogo.x = FlxG.width - plusLogo.width - 46;
-		plusLogo.y = (FlxG.height - plusLogo.height) * 0.5 - 8;
+		logoBaseScale = plusLogo.scale.x;
+		plusLogo.x = FlxG.width - plusLogo.width - 48;
+		plusLogo.y = (FlxG.height - plusLogo.height) * 0.5 - 12;
 		add(plusLogo);
 	}
 
@@ -185,12 +198,12 @@ class MainMenuStatePlus extends MusicBeatState
 
 	function createWatermarks():Void
 	{
-		var plusVer = new FlxText(16, FlxG.height - 66, 0, 'Plus Engine v' + plusEngineVersion, 16);
-		plusVer.setFormat(Paths.font('vcr.ttf'), 16, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		var plusVer = new FlxText(16, FlxG.height - 66, 0, 'Requiem Engine v1.0', 16);
+		plusVer.setFormat(Paths.font('vcr.ttf'), 16, 0xFFFFE49E, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		plusVer.scrollFactor.set();
 		add(plusVer);
-		var fnfVer = new FlxText(16, FlxG.height - 42, 0, "Friday Night Funkin' v" + fnfVersion, 16);
-		fnfVer.setFormat(Paths.font('vcr.ttf'), 16, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		var fnfVer = new FlxText(16, FlxG.height - 42, 0, 'Psych Engine 1.0.4 • Mobile', 16);
+		fnfVer.setFormat(Paths.font('vcr.ttf'), 16, 0xFFD4B5FF, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		fnfVer.scrollFactor.set();
 		add(fnfVer);
 	}
@@ -259,22 +272,25 @@ class MainMenuStatePlus extends MusicBeatState
 			return;
 		}
 		inputIdleTime = 0;
+		#if !mobile
 		FlxG.mouse.visible = true;
+		#end
+		var tappedAny:Bool = false;
 		for (item in menuItems)
-			if (FlxG.mouse.overlaps(item) && inputIndex != item.ID) { inputIndex = item.ID; changeItem(0); }
+			if (FlxG.mouse.overlaps(item)) { tappedAny = true; if (inputIndex != item.ID) { inputIndex = item.ID; changeItem(0); } }
 		#if ACHIEVEMENTS_ALLOWED
-		if (achievementItem != null && FlxG.mouse.overlaps(achievementItem) && inputIndex != optionShit.length)
+		if (achievementItem != null && FlxG.mouse.overlaps(achievementItem))
 		{
-			inputIndex = optionShit.length;
-			changeItem(0);
+			tappedAny = true;
+			if (inputIndex != optionShit.length) { inputIndex = optionShit.length; changeItem(0); }
 		}
 		#end
-		if (optionsItem != null && FlxG.mouse.overlaps(optionsItem) && inputIndex != navigationLength() - 1)
+		if (optionsItem != null && FlxG.mouse.overlaps(optionsItem))
 		{
-			inputIndex = navigationLength() - 1;
-			changeItem(0);
+			tappedAny = true;
+			if (inputIndex != navigationLength() - 1) { inputIndex = navigationLength() - 1; changeItem(0); }
 		}
-		if (FlxG.mouse.justPressed) selectCurrent();
+		if (FlxG.mouse.justPressed && tappedAny) selectCurrent();
 	}
 
 	function navigationLength():Int return optionShit.length + 1 #if ACHIEVEMENTS_ALLOWED + 1 #end;
@@ -442,7 +458,7 @@ class MainMenuStatePlus extends MusicBeatState
 			vizCurrent[i] = FlxMath.lerp(vizTarget[i], vizCurrent[i], 1 - blend);
 			bar.scale.y = Math.max(1, vizCurrent[i]);
 			bar.y = FlxG.height - 2;
-			bar.color = FlxColor.interpolate(0xFF9B7BFF, FlxColor.WHITE, i / (VIZ_COUNT - 1));
+			bar.color = FlxColor.interpolate(0xFF9B4DFF, 0xFFFFD147, i / (VIZ_COUNT - 1));
 		}
 	}
 
@@ -452,7 +468,17 @@ class MainMenuStatePlus extends MusicBeatState
 		if (selectedSomethin)
 			return;
 		beatPulse = 1;
-		if (plusLogo != null) plusLogo.animation.play('bump', true);
+		if (plusLogo != null)
+		{
+			if (logoIsStatic)
+			{
+				FlxTween.cancelTweensOf(plusLogo.scale);
+				plusLogo.scale.set(logoBaseScale * 1.055, logoBaseScale * 1.055);
+				FlxTween.tween(plusLogo.scale, {x: logoBaseScale, y: logoBaseScale}, 0.28, {ease: FlxEase.quadOut});
+			}
+			else
+				plusLogo.animation.play('bump', true);
+		}
 		for (item in menuItems)
 		{
 			if (item == null) continue;
