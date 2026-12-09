@@ -10,8 +10,9 @@
 	<config:android>
 		<application android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" />
 	</config:android>
-	<!-- Copy our custom launcher icon resources into the generated Gradle project -->
+	<!-- Copy our custom launcher icon resources and Gradle template into the generated Gradle project -->
 	<assets path="android/app/src/main" rename="app/src/main" type="template" />
+	<assets path="android/app/build.gradle.kts" rename="app/build.gradle.kts" type="template" />
 	<!-- Launch straight into the game with zero intermediate launcher screen -->
 	<config:android launch-activity=".MainActivity" />
 	

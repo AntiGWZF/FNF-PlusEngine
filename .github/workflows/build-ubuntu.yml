@@ -16,6 +16,7 @@ env:
 jobs:
   build:
     name: Build
+    if: inputs.target != 'build_android'
     runs-on: ubuntu-24.04
     steps:
       - name: Validate target
@@ -195,8 +196,26 @@ jobs:
           if-no-files-found: error
           compression-level: 0
 
+  build_android:
+    name: Android (${{ matrix.arch }})
+    if: inputs.target == 'build_android'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            lime_flags: "-arm64 -ONLY_ARM64"
+            abi_filter: "arm64-v8a"
+            apk_name: "RequiemEngine-arm64.apk"
+            artifact_name: "RequiemEngine-arm64"
+          - arch: armv7
+            lime_flags: "-armv7 -ONLY_ARMV7"
+            abi_filter: "armeabi-v7a"
+            apk_name: "RequiemEngine-armv7-gama-baja.apk"
+            artifact_name: "RequiemEngine-armv7-gama-baja"
+    steps:
       - name: Checkout repository
-        if: inputs.target == 'build_android'
         uses: actions/checkout@v7
         with:
           fetch-depth: 1
@@ -205,7 +224,6 @@ jobs:
           set-safe-directory: false
 
       - name: Setup Haxe
-        if: inputs.target == 'build_android'
         run: |
           sudo add-apt-repository ppa:haxe/releases -y
           sudo apt-get update
@@ -213,14 +231,12 @@ jobs:
           haxe --version
 
       - name: Setup Java
-        if: inputs.target == 'build_android'
         uses: actions/setup-java@v6
         with:
           distribution: zulu
           java-version: "21"
 
       - name: Setup Android SDK
-        if: inputs.target == 'build_android'
         run: |
           # WARNING: Do not install the legacy "tools" package. Modern cmdline-tools removed it.
           SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
@@ -254,13 +270,11 @@ jobs:
           } >> "$GITHUB_PATH"
 
       - name: Install libraries
-        if: inputs.target == 'build_android'
         run: |
           chmod +x ./setup/unish-lib.sh
           ./setup/unish-lib.sh
 
       - name: Configure Lime
-        if: inputs.target == 'build_android'
         run: |
           haxelib run lime setup android
           haxelib run lime config ANDROID_SDK "$ANDROID_SDK_ROOT"
@@ -268,7 +282,6 @@ jobs:
           haxelib run lime config JAVA_HOME "$JAVA_HOME"
 
       - name: Prepare build
-        if: inputs.target == 'build_android'
         run: |
           printf '%s\n' "${{ github.run_id }}" > VERSION
           cat > source/backend/BuildInfoGenerated.hx <<'EOF'
@@ -283,13 +296,16 @@ jobs:
           EOF
           rm -rf export build ~/.gradle
 
-      - name: Build
-        if: inputs.target == 'build_android'
+      - name: Build (${{ matrix.arch }})
+        env:
+          ANDROID_ABI_FILTER: ${{ matrix.abi_filter }}
         run: |
-          haxelib run lime build Project.xml android --app-version="${APP_VERSION}" -D officialBuild -release -DHXCPP_IGNORE_WARNINGS
+          haxelib run lime build Project.xml android ${{ matrix.lime_flags }} --app-version="${APP_VERSION}" -D officialBuild -release -DHXCPP_IGNORE_WARNINGS
 
-      - name: Package artifact
-        if: inputs.target == 'build_android'
+      - name: Package and verify APK (${{ matrix.arch }})
+        env:
+          EXPECTED_ABI: ${{ matrix.abi_filter }}
+          APK_NAME: ${{ matrix.apk_name }}
         run: |
           mkdir -p dist
           build_root="export/release"
@@ -304,14 +320,34 @@ jobs:
             find export -maxdepth 6 -type f | sort | tail -n 200
             exit 1
           fi
-          cp "$apk_path" "dist/RequiemEngine-android.apk"
+          cp "$apk_path" "dist/$APK_NAME"
 
-      - name: Upload artifact
-        if: inputs.target == 'build_android'
+          python3 - "dist/$APK_NAME" "$EXPECTED_ABI" <<'PY'
+          import sys
+          import zipfile
+
+          apk_file, expected_abi = sys.argv[1], sys.argv[2]
+          with zipfile.ZipFile(apk_file, "r") as zf:
+              lib_entries = sorted(name for name in zf.namelist() if name.startswith("lib/"))
+          abis = sorted({name.split("/")[1] for name in lib_entries if len(name.split("/")) >= 3})
+          print(f"APK: {apk_file}")
+          print(f"lib/ ABIs found: {abis}")
+          for entry in lib_entries:
+              print(f"  {entry}")
+          if abis != [expected_abi]:
+              print(f"::error::Expected lib/ to contain ONLY [{expected_abi}], got {abis}", file=sys.stderr)
+              sys.exit(1)
+          for required in (f"lib/{expected_abi}/liblime.so", f"lib/{expected_abi}/libApplicationMain.so"):
+              if required not in lib_entries:
+                  print(f"::error::Missing required native library: {required}", file=sys.stderr)
+                  sys.exit(1)
+          PY
+
+      - name: Upload artifact (${{ matrix.arch }})
         uses: actions/upload-artifact@v7
         with:
-          name: RequiemEngine-android
-          path: dist/RequiemEngine-android.apk
+          name: ${{ matrix.artifact_name }}
+          path: dist/${{ matrix.apk_name }}
           if-no-files-found: error
           compression-level: 0
 
