@@ -197,16 +197,19 @@ class MainMenuState extends MusicBeatState
 
 	function createPlusDecor():Void
 	{
-		plusVizBars = new FlxTypedGroup<FlxSprite>();
-		var barWidth:Int = Std.int(Math.max(2, FlxG.width / PLUS_VIZ_BAR_COUNT - 3));
-		for (i in 0...PLUS_VIZ_BAR_COUNT)
+		if (!ClientPrefs.data.lowEndMode)
 		{
-			var bar = new FlxSprite(i * (barWidth + 3), FlxG.height - 26).makeGraphic(barWidth, 1, FlxColor.WHITE);
-			bar.origin.set(0, 0);
-			bar.alpha = 0.52;
-			plusVizBars.add(bar);
+			plusVizBars = new FlxTypedGroup<FlxSprite>();
+			var barWidth:Int = Std.int(Math.max(2, FlxG.width / PLUS_VIZ_BAR_COUNT - 3));
+			for (i in 0...PLUS_VIZ_BAR_COUNT)
+			{
+				var bar = new FlxSprite(i * (barWidth + 3), FlxG.height - 26).makeGraphic(barWidth, 1, FlxColor.WHITE);
+				bar.origin.set(0, 0);
+				bar.alpha = 0.52;
+				plusVizBars.add(bar);
+			}
+			add(plusVizBars);
 		}
-		add(plusVizBars);
 
 		plusLogo = new FlxSprite();
 		plusLogo.frames = Paths.getSparrowAtlas('logoBumpin');
@@ -222,6 +225,8 @@ class MainMenuState extends MusicBeatState
 
 	function animatePlusEntrance():Void
 	{
+		if (ClientPrefs.data.lowEndMode)
+			return;
 		for (i in 0...menuItems.length)
 		{
 			var item = menuItems.members[i];

@@ -179,6 +179,8 @@ class TitleState extends MusicBeatState
 	#if VIDEOS_ALLOWED
 	function shouldPlayIntroVideo():Bool
 	{
+		if (ClientPrefs.data.lowEndMode)
+			return false;
 		return ClientPrefs.data.titleIntroVideo && !introVideoPlayed && AssetLoader.exists(Paths.video('intro'), AssetType.BINARY);
 	}
 
@@ -627,7 +629,7 @@ class TitleState extends MusicBeatState
 
 			if (initialized && !transitioning && skippedIntro)
 			{
-				if (isRequiemTitle)
+				if (isRequiemTitle && !ClientPrefs.data.lowEndMode)
 				{
 					requiemFloatTime += elapsed;
 					if (logoBl != null)
@@ -814,17 +816,20 @@ class TitleState extends MusicBeatState
 
 		if (isRequiemTitle)
 		{
-			if (logoBl != null && !transitioning)
+			if (!ClientPrefs.data.lowEndMode)
 			{
-				FlxTween.cancelTweensOf(logoBl.scale);
-				logoBl.scale.set(requiemBaseScale * 1.055, requiemBaseScale * 1.055);
-				FlxTween.tween(logoBl.scale, {x: requiemBaseScale, y: requiemBaseScale}, 0.28, {ease: FlxEase.quadOut});
-			}
-			if (requiemBg != null && !transitioning)
-			{
-				FlxTween.cancelTweensOf(requiemBg);
-				requiemBg.alpha = 1;
-				FlxTween.tween(requiemBg, {alpha: 0.92}, 0.32, {ease: FlxEase.quadOut});
+				if (logoBl != null && !transitioning)
+				{
+					FlxTween.cancelTweensOf(logoBl.scale);
+					logoBl.scale.set(requiemBaseScale * 1.055, requiemBaseScale * 1.055);
+					FlxTween.tween(logoBl.scale, {x: requiemBaseScale, y: requiemBaseScale}, 0.28, {ease: FlxEase.quadOut});
+				}
+				if (requiemBg != null && !transitioning)
+				{
+					FlxTween.cancelTweensOf(requiemBg);
+					requiemBg.alpha = 1;
+					FlxTween.tween(requiemBg, {alpha: 0.92}, 0.32, {ease: FlxEase.quadOut});
+				}
 			}
 		}
 		else if (logoBl != null)

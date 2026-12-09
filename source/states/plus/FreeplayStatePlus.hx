@@ -591,29 +591,32 @@ class FreeplayStatePlus extends MusicBeatState
 
 		vizBarsGroup = new FlxTypedGroup<FlxSprite>();
 
-		var vizBarW:Int = Std.int(FlxG.width / VIZ_BAR_COUNT);
-		var vizDrawW:Int = Std.int(Math.max(1, vizBarW * VIZ_BAR_FILL));
-		var vizOffsetX:Float = (vizBarW - vizDrawW) * 0.5;
-
-		for (i in 0...VIZ_BAR_COUNT)
+		if (!ClientPrefs.data.lowEndMode)
 		{
-			var vbar:FlxSprite = new FlxSprite();
-			vbar.makeGraphic(vizDrawW, 1, FlxColor.WHITE);
-			vbar.origin.set(0, 0);
-			vbar.x = i * vizBarW + vizOffsetX;
-			vbar.y = FlxG.height - VIZ_MIN_H;
-			vbar.alpha = 0.7;
-			vbar.scale.y = VIZ_MIN_H;
-			vbar.visible = true;
+			var vizBarW:Int = Std.int(FlxG.width / VIZ_BAR_COUNT);
+			var vizDrawW:Int = Std.int(Math.max(1, vizBarW * VIZ_BAR_FILL));
+			var vizOffsetX:Float = (vizBarW - vizDrawW) * 0.5;
 
-			vizBarsGroup.add(vbar);
-		}
-		_vizCurrentHeights.resize(VIZ_BAR_COUNT);
-		_vizTargetHeights.resize(VIZ_BAR_COUNT);
-		for (i in 0...VIZ_BAR_COUNT)
-		{
-			_vizCurrentHeights[i] = VIZ_MIN_H;
-			_vizTargetHeights[i] = VIZ_MIN_H;
+			for (i in 0...VIZ_BAR_COUNT)
+			{
+				var vbar:FlxSprite = new FlxSprite();
+				vbar.makeGraphic(vizDrawW, 1, FlxColor.WHITE);
+				vbar.origin.set(0, 0);
+				vbar.x = i * vizBarW + vizOffsetX;
+				vbar.y = FlxG.height - VIZ_MIN_H;
+				vbar.alpha = 0.7;
+				vbar.scale.y = VIZ_MIN_H;
+				vbar.visible = true;
+
+				vizBarsGroup.add(vbar);
+			}
+			_vizCurrentHeights.resize(VIZ_BAR_COUNT);
+			_vizTargetHeights.resize(VIZ_BAR_COUNT);
+			for (i in 0...VIZ_BAR_COUNT)
+			{
+				_vizCurrentHeights[i] = VIZ_MIN_H;
+				_vizTargetHeights[i] = VIZ_MIN_H;
+			}
 		}
 
 		freeplayVinyl = new FlxSprite(0, 0).loadGraphic(Paths.image('ui/freeplay/vinyl-decor'));
@@ -625,7 +628,7 @@ class FreeplayStatePlus extends MusicBeatState
 		freeplayVinyl.alpha = 0.88;
 		add(freeplayVinyl);
 		add(vizBarsGroup);
-		vizBarsGroup.visible = true;
+		vizBarsGroup.visible = !ClientPrefs.data.lowEndMode;
 		OptionsMenuTheme.syncAccent();
 		lastThemeSignature = OptionsMenuTheme.signature();
 		cardGroup = new FlxTypedGroup<FlxSprite>();
@@ -1171,6 +1174,8 @@ class FreeplayStatePlus extends MusicBeatState
 
 		// Full-width bottom spectral visualizer bars — driven exclusively by SpectralAnalyzer.
 		#if funkin.vis
+		if (!ClientPrefs.data.lowEndMode)
+		{
 		if (FlxG.sound.music != _vizMusicRef)
 		{
 			_vizMusicRef = FlxG.sound.music;
@@ -1276,6 +1281,7 @@ class FreeplayStatePlus extends MusicBeatState
 				vbar.color = FlxColor.interpolate(intendedColor, FlxColor.WHITE, colorMix);
 			}
 		}
+		}
 		#end
 
 		if (songs.length < 1)
@@ -1295,7 +1301,7 @@ class FreeplayStatePlus extends MusicBeatState
 		bgZoom = FlxMath.lerp(defaultBgZoom, bgZoom, Math.exp(-elapsed * 3.125));
 		bg.scale.set(bgZoom, bgZoom);
 		centerScaledFreeplayBackground(bg);
-		if (freeplayVinyl != null)
+		if (freeplayVinyl != null && !ClientPrefs.data.lowEndMode)
 		{
 			freeplayVinylRotation = (freeplayVinylRotation + elapsed * Math.max(6, currentBPM * 0.12)) % 360;
 			freeplayVinyl.angle = freeplayVinylRotation;
@@ -3515,7 +3521,7 @@ class FreeplayStatePlus extends MusicBeatState
 		bgZoom = 1.06;
 		#if funkin.vis
 		_vizBeatPulse = 1;
-		if (vizBarsGroup != null)
+		if (vizBarsGroup != null && !ClientPrefs.data.lowEndMode)
 			vizBarsGroup.visible = true;
 		#end
 	}

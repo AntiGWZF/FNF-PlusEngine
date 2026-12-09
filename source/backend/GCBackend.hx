@@ -51,6 +51,11 @@ class GCBackend
 
 	public static function collect(major:Bool):Bool
 	{
+		if (major && MemoryManager.isActiveGameplay())
+		{
+			MemoryManager.requestCollection('deferred major GC', 1);
+			return false;
+		}
 		#if cpp
 		cpp.NativeGc.run(major);
 		#elseif hl

@@ -83,7 +83,8 @@ class MainMenuStatePlus extends MusicBeatState
 		selectionShade.alpha = 0;
 		add(selectionShade);
 
-		createVisualizer();
+		if (!ClientPrefs.data.lowEndMode)
+			createVisualizer();
 		createLogo();
 		createMenuItems();
 		createWatermarks();
@@ -210,6 +211,8 @@ class MainMenuStatePlus extends MusicBeatState
 
 	function animateEntrance():Void
 	{
+		if (ClientPrefs.data.lowEndMode)
+			return;
 		for (i in 0...menuItems.length)
 		{
 			var item = menuItems.members[i];
@@ -239,7 +242,8 @@ class MainMenuStatePlus extends MusicBeatState
 			Conductor.songPosition = FlxG.sound.music.time;
 			if (FlxG.sound.music.volume < 0.8) FlxG.sound.music.volume = Math.min(0.8, FlxG.sound.music.volume + elapsed * 0.5);
 		}
-		updateVisualizer(elapsed);
+		if (!ClientPrefs.data.lowEndMode && visualizer != null)
+			updateVisualizer(elapsed);
 		beatPulse = Math.max(0, beatPulse - elapsed * 2.8);
 		if (!selectedSomethin)
 		{
@@ -359,8 +363,9 @@ class MainMenuStatePlus extends MusicBeatState
 		for (candidate in [achievementItem, optionsItem])
 			if (candidate != null && candidate != item) FlxTween.tween(candidate, {alpha: 0}, 0.22, {ease: FlxEase.quadOut});
 		FlxTween.tween(plusLogo, {alpha: 0, x: FlxG.width + plusLogo.width}, 0.42, {ease: FlxEase.cubeIn});
-		for (bar in visualizer)
-			if (bar != null) FlxTween.tween(bar, {alpha: 0}, 0.28, {ease: FlxEase.quadOut});
+		if (visualizer != null) // en Modo gama baja no se crea
+			for (bar in visualizer)
+				if (bar != null) FlxTween.tween(bar, {alpha: 0}, 0.28, {ease: FlxEase.quadOut});
 		var isPrimaryOption:Bool = inputIndex < optionShit.length;
 		if (isPrimaryOption)
 		{
@@ -465,7 +470,7 @@ class MainMenuStatePlus extends MusicBeatState
 	override function beatHit():Void
 	{
 		super.beatHit();
-		if (selectedSomethin)
+		if (selectedSomethin || ClientPrefs.data.lowEndMode)
 			return;
 		beatPulse = 1;
 		if (plusLogo != null)

@@ -137,6 +137,7 @@ class FPSCounter extends Sprite
 	@:noCompletion private var frameTimesTotal:Float = 0;
 	@:noCompletion private var deltaTimeout:Float = 0.0;
 	@:noCompletion private static inline final TEXT_UPDATE_MS:Float = 125.0;
+	@:noCompletion private static inline final LOW_END_TEXT_UPDATE_MS:Float = 500.0;
 
 	public var os:String = '';
 
@@ -327,13 +328,15 @@ class FPSCounter extends Sprite
 
 		currentFPS = timesCount < FlxG.drawFramerate ? timesCount : FlxG.drawFramerate;
 
+		final lowEnd:Bool = ClientPrefs.data != null && ClientPrefs.data.lowEndMode;
+		final updateIntervalMs:Float = lowEnd ? LOW_END_TEXT_UPDATE_MS : TEXT_UPDATE_MS;
 		deltaTimeout += Math.max(0, deltaTime);
-		if (deltaTimeout >= TEXT_UPDATE_MS)
+		if (deltaTimeout >= updateIntervalMs)
 		{
 			updateText();
 			deltaTimeout = 0;
 		}
-		if (debugLevel > 0)
+		if (debugLevel > 0 && !lowEnd)
 		{
 			updateRealtimeText();
 			layoutBoxes();

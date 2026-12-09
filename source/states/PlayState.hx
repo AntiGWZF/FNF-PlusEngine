@@ -3175,6 +3175,7 @@ class PlayState extends MusicBeatState
 		persistentUpdate = false;
 		persistentDraw = true;
 		paused = true;
+		backend.MemoryManager.flushGameplayDeferrals('pause');
 
 		if(FlxG.sound.music != null) {
 			FlxG.sound.music.pause();
@@ -3307,6 +3308,7 @@ class PlayState extends MusicBeatState
 					SONG.song + " (" + storyDifficultyText + ")", iconP2.getCharacter());
 				#end
 				isDead = true;
+				backend.MemoryManager.flushGameplayDeferrals('game over');
 				return true;
 			}
 		}
@@ -3871,6 +3873,7 @@ class PlayState extends MusicBeatState
 		timeTxt.visible = false;
 		canPause = false;
 		endingSong = true;
+		backend.MemoryManager.flushGameplayDeferrals('song end');
 		camZooming = false;
 		inCutscene = false;
 		updateTime = false;

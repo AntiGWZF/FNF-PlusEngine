@@ -38,7 +38,34 @@ class MemoryManager
 	public static var lastCollectionEfficiency(default, null):Float = 0.0;
 	public static var lastCollectionDecision(default, null):String = 'automatic GC only';
 	public static var loadingBusy(default, null):Bool = false;
+	public static var pendingDeferredCleanup:Bool = false;
 	private static var deferredGraphics:Map<String, FlxGraphic> = [];
+
+	/** True while actively playing a song in PlayState (not paused, dead, or ending). */
+	public static function isActiveGameplay():Bool
+	{
+		var play:states.PlayState = states.PlayState.instance;
+		if (play == null || FlxG.state != play)
+			return false;
+		// Mientras PlayState carga (antes de la cuenta regresiva) sí se permite limpiar memoria
+		if (!@:privateAccess play.startedCountdown)
+			return false;
+		return !play.paused && !play.isDead && !play.endingSong;
+	}
+
+	/** Runs deferred cleanups / GC requests at safe PlayState boundaries (pause, game over, song end). */
+	public static function flushGameplayDeferrals(reason:String = 'gameplay boundary'):Void
+	{
+		if (isActiveGameplay())
+			return;
+		if (pendingDeferredCleanup)
+		{
+			pendingDeferredCleanup = false;
+			aggressiveCleanup();
+		}
+		if (collectionPending)
+			runPendingCollection(false);
+	}
 
 	/** Called by the loader on the main thread; force never bypasses this guard. */
 	public static function setLoadingBusy(busy:Bool):Void
@@ -256,6 +283,12 @@ class MemoryManager
 	public static function aggressiveCleanup():Void
 	{
 		#if android
+		if (isActiveGameplay())
+		{
+			pendingDeferredCleanup = true;
+			requestCollection('deferred gameplay cleanup', 1);
+			return;
+		}
 		var now:Float = Timer.stamp();
 		if (now - lastAggressiveCleanupTime < AGGRESSIVE_CLEANUP_COOLDOWN)
 			return;
@@ -306,7 +339,7 @@ class MemoryManager
 			return false;
 		}
 
-		if (FlxG.state != null && Std.isOfType(FlxG.state, states.PlayState))
+		if (isActiveGameplay())
 		{
 			lastCollectionDecision = 'deferred during gameplay';
 			return false;
