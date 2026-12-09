@@ -263,6 +263,10 @@ class LoadingState extends MusicBeatState
 		if (dontUpdate)
 			return;
 		GlobalLoadingOverlay.showPersistent();
+		#if android
+		if (threadPool != null && !cancelling)
+			threadPool.pump(8);
+		#end
 		if (cancelling)
 		{
 			if (!transitioning && !hasPendingTasks())
@@ -632,26 +636,6 @@ class LoadingState extends MusicBeatState
 
 	static function getNextState(target:FlxState, stopMusic = false, intrusive:Bool = true):FlxState
 	{
-		#if android
-		var hasPendingChartAndroid:Bool = pendingChartName != null && PlayState.SONG == null;
-		loadNextDirectory();
-		if (hasPendingChartAndroid)
-			prepareToSong();
-		// Si el chart no cargó, avisar en vez de abrir PlayState con SONG == null (crash sin mensaje)
-		if ((target is PlayState) && PlayState.SONG == null)
-		{
-			var msg:String = (songLoadError != null) ? songLoadError : 'Chart not found.';
-			trace('Song load failed on Android: $msg');
-			CoolUtil.showPopUp('No se pudo cargar la canción:\n$msg', 'Requiem Engine - Error');
-			songLoadError = null;
-			return MainMenuStateSelector.create();
-		}
-		if (stopMusic && FlxG.sound.music != null)
-			FlxG.sound.music.stop();
-		FlxTransitionableState.skipNextTransIn = true;
-		return target;
-		#end
-
 		var hasPendingChart:Bool = pendingChartName != null && PlayState.SONG == null;
 		#if !SHOW_LOADING_SCREEN
 		if (!hasPendingChart)
@@ -676,6 +660,10 @@ class LoadingState extends MusicBeatState
 		var stallStart:Float = Sys.time();
 		while (true)
 		{
+			#if android
+			if (threadPool != null)
+				threadPool.pump(8);
+			#end
 			if (checkLoaded())
 			{
 				_loaded();
@@ -745,16 +733,13 @@ class LoadingState extends MusicBeatState
 			_loaded();
 		}
 
-		#if MULTITHREADED_LOADING
+		#if android
+		var threadCount:Int = 0;
+		#elseif MULTITHREADED_LOADING
 		// Due to the Main thread and Discord thread, we decrease it by 2.
 		var threadCount:Int = Std.int(Math.max(1, CoolUtil.getCPUThreadsCount() - #if DISCORD_ALLOWED 2 #else 1 #end));
 		if (threadCount > MAX_LOAD_THREADS)
 			threadCount = MAX_LOAD_THREADS;
-		// External flash storage gets slower when too many workers compete for it.
-		#if android
-		if (threadCount > 3)
-			threadCount = 3;
-		#end
 		#else
 		var threadCount:Int = 1;
 		#end
@@ -799,56 +784,6 @@ class LoadingState extends MusicBeatState
 
 	public static function prepareToSong()
 	{
-		#if android
-		imagesToPrepare = [];
-		soundsToPrepare = [];
-		musicToPrepare = [];
-		songsToPrepare = [];
-		atlasesToPrepare = [];
-		loaded = 0;
-		loadMax = 0;
-		initialThreadCompleted = true;
-		isIntrusive = false;
-		songLoadError = null;
-		if (PlayState.SONG == null && pendingChartName != null)
-		{
-			try
-			{
-				Song.loadFromJson(pendingChartName, pendingChartFolder);
-			}
-			catch (err:Dynamic)
-			{
-				trace('ERROR! while loading chart on Android: $err');
-				songLoadError = Std.string(err);
-			}
-			if (PlayState.SONG == null && songLoadError == null)
-				songLoadError = 'Chart not found: ' + Song.expectedChartPath(pendingChartName, pendingChartFolder);
-			pendingChartName = null;
-			pendingChartFolder = null;
-		}
-		if (PlayState.SONG != null)
-		{
-			try
-			{
-				var folder:String = Paths.formatToSongPath(Song.loadedSongName);
-				if (PlayState.SONG.stage == null || PlayState.SONG.stage.length < 1)
-					PlayState.SONG.stage = StageData.vanillaSongStage(folder);
-				var stageData:StageFile = StageData.getStageFile(PlayState.SONG.stage);
-				var stageDirectory:String = stageData != null && stageData.directory != null ? stageData.directory.trim() : '';
-				if (stageDirectory.length == 0)
-					stageDirectory = StageData.DEFAULT_STAGE_DIRECTORY;
-				if (Paths.currentLevel != stageDirectory)
-					Paths.setCurrentLevel(stageDirectory);
-				SongLoadPlan.prepare(PlayState.SONG);
-			}
-			catch (err:Dynamic)
-			{
-				trace('ERROR! while preparing stage/plan on Android: $err');
-			}
-		}
-		return;
-		#end
-
 		if (hasPendingTasks())
 			throw 'A song load is already running';
 		if (threadPool != null)

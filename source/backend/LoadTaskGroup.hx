@@ -1,12 +1,15 @@
 package backend;
 
+import haxe.Timer;
 import sys.thread.FixedThreadPool;
 import sys.thread.Mutex;
 
 /** Tracks queued AND running tasks; shutting down a pool alone does not join it. */
 class LoadTaskGroup
 {
-	final pool:FixedThreadPool;
+	final pool:Null<FixedThreadPool>;
+	final mainThread:Bool;
+	final queue:Array<Void->Void> = [];
 	final lock:Mutex = new Mutex();
 	var pending:Int = 0;
 	var cancelled:Bool = false;
@@ -14,7 +17,8 @@ class LoadTaskGroup
 
 	public function new(threads:Int)
 	{
-		pool = new FixedThreadPool(threads);
+		mainThread = #if android true #else (threads <= 0) #end;
+		pool = mainThread ? null : new FixedThreadPool(threads);
 	}
 
 	public function isIdle():Bool
@@ -42,6 +46,12 @@ class LoadTaskGroup
 			return false;
 		}
 		pending++;
+		if (mainThread)
+		{
+			queue.push(task);
+			lock.release();
+			return true;
+		}
 		try
 		{
 			pool.run(() ->
@@ -71,12 +81,67 @@ class LoadTaskGroup
 		return true;
 	}
 
+	/** Executes queued main-thread tasks up to budgetMs (~8 ms) without blocking the UI. */
+	public function pump(budgetMs:Float = 8.0):Int
+	{
+		if (!mainThread)
+			return 0;
+
+		final budgetSec:Float = budgetMs > 0 ? budgetMs / 1000.0 : 0.0;
+		final startTime:Float = Timer.stamp();
+		var executed:Int = 0;
+
+		while (true)
+		{
+			lock.acquire();
+			if (cancelled)
+			{
+				pending -= queue.length;
+				queue.resize(0);
+				lock.release();
+				break;
+			}
+			if (queue.length == 0)
+			{
+				lock.release();
+				break;
+			}
+			var task:Void->Void = queue.shift();
+			lock.release();
+
+			try
+			{
+				if (!isCancelled())
+					task();
+			}
+			catch (error:Dynamic)
+			{
+				trace('Loading task failed: $error');
+			}
+
+			lock.acquire();
+			pending--;
+			lock.release();
+
+			executed++;
+			if (budgetSec > 0 && (Timer.stamp() - startTime) >= budgetSec)
+				break;
+		}
+
+		return executed;
+	}
+
 	/** Running native work finishes cooperatively; queued task bodies are skipped. */
 	public function cancel():Void
 	{
 		lock.acquire();
 		cancelled = true;
 		closeLocked();
+		if (mainThread)
+		{
+			pending -= queue.length;
+			queue.resize(0);
+		}
 		lock.release();
 	}
 
@@ -92,7 +157,8 @@ class LoadTaskGroup
 		if (!closed)
 		{
 			closed = true;
-			pool.shutdown();
+			if (pool != null)
+				pool.shutdown();
 		}
 	}
 }
