@@ -183,7 +183,7 @@ private class ScriptWorld
 		var handler:ScriptClassHandler = script.getScriptedClass(shortName);
 		if (handler != null)
 		{
-			@:privateAccess script.interp.customClasses.set(fullName, handler);
+			script.setScriptedClass(fullName, handler);
 			@:privateAccess script.interp.imports.set(shortName, handler);
 		}
 		return handler;
@@ -261,7 +261,7 @@ private class ScriptWorld
 		if (handler == null)
 			return;
 
-		@:privateAccess script.interp.customClasses.set(fullName, handler);
+		script.setScriptedClass(fullName, handler);
 		@:privateAccess script.interp.imports.set(shortClassName(fullName), handler);
 	}
 

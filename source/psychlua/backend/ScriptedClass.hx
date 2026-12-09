@@ -84,9 +84,14 @@ class ScriptClassHandler implements IScriptCustomConstructor
 		{
 			childInterp.imports.set(key, value);
 		}
-		for (key => value in ogInterp.customClasses)
+		if (Std.isOfType(ogInterp, CustomInterp) && Std.isOfType(childInterp, CustomInterp))
 		{
-			childInterp.customClasses.set(key, value);
+			var ogCustom:CustomInterp = cast ogInterp;
+			var childCustom:CustomInterp = cast childInterp;
+			for (key => value in ogCustom.customClasses)
+			{
+				childCustom.customClasses.set(key, value);
+			}
 		}
 
 		// Resolve the superclass. Try: variables → imports → Type.resolveClass.

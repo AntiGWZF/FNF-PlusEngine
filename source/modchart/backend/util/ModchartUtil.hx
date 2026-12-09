@@ -196,10 +196,10 @@ using StringTools;
 
 		// FlxFrame.uv intentionally stores right/bottom in width/height.
 		// FlxRect.right/bottom would add x/y a second time.
-		var left = frameUV.x;
-		var top = frameUV.y;
-		var right = frameUV.width;
-		var bottom = frameUV.height;
+		var left = frameUV.left;
+		var top = frameUV.top;
+		var right = frameUV.right;
+		var bottom = frameUV.bottom;
 
 		var frameWidth = right - left;
 		var frameHeight = bottom - top;

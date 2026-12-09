@@ -1159,11 +1159,18 @@ class HScript extends Iris
 	 */
 	public function getScriptedClass(name:String):psychlua.backend.ScriptedClass.ScriptClassHandler
 	{
-		@:privateAccess
-		var v:Dynamic = interp.customClasses.get(name);
+		if (!Std.isOfType(interp, CustomInterp))
+			return null;
+		var v:Dynamic = cast(interp, CustomInterp).customClasses.get(name);
 		if (v != null && (v is psychlua.backend.ScriptedClass.ScriptClassHandler))
 			return cast v;
 		return null;
+	}
+
+	public function setScriptedClass(name:String, handler:Dynamic):Void
+	{
+		if (Std.isOfType(interp, CustomInterp))
+			cast(interp, CustomInterp).customClasses.set(name, handler);
 	}
 
 	/**
@@ -1760,6 +1767,7 @@ class CustomInterp extends crowplexus.hscript.Interp
 	public var scriptName:String = "Unknown";
 	/** Mod that owns this Iris script, used for scripts/classes imports. */
 	public var scriptMod:String;
+	public var customClasses:Map<String, Dynamic> = new Map<String, Dynamic>();
 
 	private var _instanceFields:Array<String>;
 
