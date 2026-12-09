@@ -10,6 +10,7 @@ import openfl.display.BitmapData;
 import openfl.display3D.textures.RectangleTexture;
 import openfl.utils.AssetType;
 import openfl.utils.Assets as OpenFlAssets;
+import openfl.geom.Matrix;
 import openfl.geom.Rectangle;
 import lime.utils.Assets;
 import flash.media.Sound;
@@ -23,6 +24,7 @@ import backend.Mods;
 #end
 
 @:access(openfl.display.BitmapData)
+@:access(flixel.graphics.FlxGraphic)
 class Paths
 {
 	inline public static var SOUND_EXT = "ogg";
@@ -624,8 +626,45 @@ class Paths
 		}
 
 		var cacheKey:String = (resolvedFile != null) ? resolvedFile : key;
+		var origWidth:Int = bitmap.width;
+		var origHeight:Int = bitmap.height;
+		var wasDownscaled:Bool = false;
+
+		#if mobile
+		if (ClientPrefs.data != null && ClientPrefs.data.downscaleLargeTextures)
+		{
+			final maxTexSize:Int = ClientPrefs.data.lowEndMode ? 2048 : 4096;
+			if (bitmap.width > maxTexSize || bitmap.height > maxTexSize)
+			{
+				var targetW:Int = bitmap.width;
+				var targetH:Int = bitmap.height;
+				while (targetW > maxTexSize || targetH > maxTexSize)
+				{
+					targetW = Std.int(Math.max(1, Math.round(targetW * 0.5)));
+					targetH = Std.int(Math.max(1, Math.round(targetH * 0.5)));
+				}
+				var scaled:BitmapData = new BitmapData(targetW, targetH, true, 0);
+				var mat:Matrix = new Matrix();
+				mat.scale(targetW / bitmap.width, targetH / bitmap.height);
+				scaled.draw(bitmap, mat, null, null, null, true);
+				if (resolvedFile != null)
+				{
+					OpenFlAssets.cache.removeBitmapData(resolvedFile);
+					bitmap.dispose();
+				}
+				bitmap = scaled;
+				wasDownscaled = true;
+				trace('[Textura reducida] $cacheKey: ${origWidth}x${origHeight} -> ${targetW}x${targetH}');
+			}
+		}
+		#end
 
 		var graph:FlxGraphic = AssetCache.cacheBitmap(cacheKey, bitmap, allowGPU);
+		if (wasDownscaled && graph != null)
+		{
+			graph.width = origWidth;
+			graph.height = origHeight;
+		}
 		currentTrackedAssets = AssetCache.currentTrackedAssets;
 		localTrackedAssets = AssetCache.localTrackedAssets;
 		return graph;

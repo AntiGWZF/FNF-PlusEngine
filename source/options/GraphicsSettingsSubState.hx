@@ -32,6 +32,14 @@ class GraphicsSettingsSubState extends BaseOptionsMenu
 		option.onChange = onChangeLowEndMode;
 		addOption(option);
 
+		#if mobile
+		var option:Option = new Option('Reducir texturas grandes',
+			'Reduce texturas gigantes al cargarlas (4096px, o 2048px en gama baja) sin cambiar su tamaño en pantalla.',
+			'downscaleLargeTextures',
+			BOOL);
+		addOption(option);
+		#end
+
 		// I'd suggest using "Low Quality" as an example for making your own option since it is the simplest here
 		var option:Option = new Option('Low Quality', // Name
 			'If checked, disables some background details,\ndecreases loading times and improves performance.', // Description

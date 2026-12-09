@@ -102,6 +102,7 @@ import mobile.backend.PsychJNI;
 	public var antialiasing:Bool = true;
 	public var lowQuality:Bool = false;
 	public var lowEndMode:Bool = false;
+	public var downscaleLargeTextures:Bool = true;
 	public var shaders:Bool = true;
 	public var cacheOnGPU:Bool = true; // Hardware acceleration / GPU texture caching (ahorra RAM, también en Android)
 	public var camZooms:Bool = true;
