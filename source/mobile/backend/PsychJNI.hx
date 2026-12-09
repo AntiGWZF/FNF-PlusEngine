@@ -54,6 +54,12 @@ class PsychJNI #if (lime >= "8.0.0") implements JNISafety #end
 	public static inline function getLauncherPrefs():String
 		return getLauncherPrefs_jni();
 
+	public static inline function getTotalRamMB():Dynamic
+		return getTotalRamMB_jni();
+
+	public static inline function isArmV7():Dynamic
+		return isArmV7_jni();
+
 	@:noCompletion private static var setOrientation_jni:Dynamic = JNI.createStaticMethod('org/libsdl/app/SDLActivity', 'setOrientation',
 		'(IIZLjava/lang/String;)V');
 	@:noCompletion private static var getCurrentOrientation_jni:Dynamic = JNI.createStaticMethod('org/libsdl/app/SDLActivity', 'getCurrentOrientation', '()I');
@@ -70,5 +76,9 @@ class PsychJNI #if (lime >= "8.0.0") implements JNISafety #end
 		'setLauncherPrefs', '(ZZ)V');
 	@:noCompletion private static var getLauncherPrefs_jni:Dynamic = JNI.createStaticMethod('com/antigwzf/requiemengine/EngineAndroidBridge',
 		'getLauncherPrefs', '()Ljava/lang/String;');
+	@:noCompletion private static var getTotalRamMB_jni:Dynamic = JNI.createStaticMethod('com/antigwzf/requiemengine/EngineAndroidBridge',
+		'getTotalRamMB', '()I');
+	@:noCompletion private static var isArmV7_jni:Dynamic = JNI.createStaticMethod('com/antigwzf/requiemengine/EngineAndroidBridge',
+		'isArmV7', '()Z');
 }
 #end

@@ -1,6 +1,7 @@
 package ::APP_PACKAGE::
 
 import android.app.Activity
+import android.app.ActivityManager
 import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
@@ -94,6 +95,33 @@ object EngineAndroidBridge {
 		val context = Extension.mainContext ?: return ""
 		val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 		return "${if (prefs.getBoolean(PREF_SHOW_LAUNCHER, true)) 1 else 0}|${if (prefs.getBoolean(PREF_AUTO_START, false)) 1 else 0}"
+	}
+
+	@JvmStatic
+	fun getTotalRamMB(): Int {
+		val context = Extension.mainContext ?: Extension.mainActivity ?: return -1
+		return runCatching {
+			val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager ?: return -1
+			val memInfo = ActivityManager.MemoryInfo()
+			activityManager.getMemoryInfo(memInfo)
+			if (memInfo.totalMem <= 0L) -1 else (memInfo.totalMem / (1024L * 1024L)).toInt()
+		}.onFailure {
+			Log.e(TAG, "Failed to query device total RAM.", it)
+		}.getOrDefault(-1)
+	}
+
+	@JvmStatic
+	fun isArmV7(): Boolean {
+		return runCatching {
+			val isProcess32 = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+				!Process.is64Bit()
+			} else {
+				Build.SUPPORTED_64_BIT_ABIS.isEmpty()
+			}
+			isProcess32 && Build.SUPPORTED_ABIS.any { it.startsWith("armeabi-v7", ignoreCase = true) }
+		}.onFailure {
+			Log.e(TAG, "Failed to query device ABI.", it)
+		}.getOrDefault(false)
 	}
 
 	@JvmStatic

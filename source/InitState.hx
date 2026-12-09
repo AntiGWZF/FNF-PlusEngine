@@ -94,6 +94,14 @@ class InitialState extends MusicBeatState
 		NativeBackend.init();
 
 		ClientPrefs.loadPrefs();
+		if (ClientPrefs.pendingLowEndNotice)
+		{
+			ClientPrefs.pendingLowEndNotice = false;
+			CoolUtil.showPopUp(
+				"Activamos el Modo gama baja para que el juego vaya fluido. Puedes cambiarlo en Opciones > Gráficos.",
+				"Requiem Engine"
+			);
+		}
 		#if mobile
 		mobile.backend.MobileScaleMode.refreshAfterFocus();
 		Main.positionDebugOverlays();

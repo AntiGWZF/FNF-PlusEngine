@@ -61,4 +61,38 @@ class AndroidNative
 		#end
 		return false;
 	}
+
+	public static function getTotalRamMB():Int
+	{
+		#if android
+		try
+		{
+			var result:Dynamic = PsychJNI.getTotalRamMB();
+			if (result != null)
+				return Std.int(result);
+		}
+		catch (e:Dynamic)
+		{
+			trace('Android total RAM query failed: $e');
+		}
+		#end
+		return -1;
+	}
+
+	public static function isArmV7():Bool
+	{
+		#if (android && HXCPP_ARMV7)
+		return true;
+		#elseif android
+		try
+		{
+			return PsychJNI.isArmV7() == true;
+		}
+		catch (e:Dynamic)
+		{
+			trace('Android ABI query failed: $e');
+		}
+		#end
+		return false;
+	}
 }

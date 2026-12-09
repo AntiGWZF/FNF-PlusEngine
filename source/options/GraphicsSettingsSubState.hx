@@ -25,6 +25,13 @@ class GraphicsSettingsSubState extends BaseOptionsMenu
 		boyfriend.animation.finishCallback = function(name:String) boyfriend.dance();
 		boyfriend.visible = false;
 
+		var option:Option = new Option('Modo gama baja',
+			'Reduce efectos para celulares lentos',
+			'lowEndMode',
+			BOOL);
+		option.onChange = onChangeLowEndMode;
+		addOption(option);
+
 		// I'd suggest using "Low Quality" as an example for making your own option since it is the simplest here
 		var option:Option = new Option('Low Quality', // Name
 			'If checked, disables some background details,\ndecreases loading times and improves performance.', // Description
@@ -122,6 +129,27 @@ class GraphicsSettingsSubState extends BaseOptionsMenu
 
 		super();
 		insert(1, boyfriend);
+	}
+
+	function onChangeLowEndMode()
+	{
+		if (ClientPrefs.data.lowEndMode)
+		{
+			ClientPrefs.applyLowEndPreset();
+			onChangeAntiAliasing();
+			for (opt in optionsArray)
+			{
+				if (opt.type == STRING)
+				{
+					var idx:Int = opt.options.indexOf(opt.getValue());
+					if (idx > -1)
+						opt.curOption = idx;
+				}
+				updateTextFrom(opt);
+			}
+			reloadCheckboxes();
+		}
+		ClientPrefs.saveSettings();
 	}
 
 	function onChangeAntiAliasing()

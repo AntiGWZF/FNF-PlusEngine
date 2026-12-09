@@ -101,6 +101,7 @@ import mobile.backend.PsychJNI;
 	public var flashing:Bool = true;
 	public var antialiasing:Bool = true;
 	public var lowQuality:Bool = false;
+	public var lowEndMode:Bool = false;
 	public var shaders:Bool = true;
 	public var cacheOnGPU:Bool = true; // Hardware acceleration / GPU texture caching (ahorra RAM, también en Android)
 	public var camZooms:Bool = true;
@@ -211,6 +212,7 @@ class ClientPrefs
 {
 	public static var data:SaveVariables = {};
 	public static var defaultData:SaveVariables = {};
+	public static var pendingLowEndNotice:Bool = false;
 	public static var globalAntialiasing(get, set):Bool;
 	public static inline var FRAMERATE_MAX:Int = 240;
 	public static inline var FRAMERATE_UNCAPPED:Int = 1000;
@@ -516,6 +518,21 @@ class ClientPrefs
 		}
 		#end
 
+		#if android
+		if (!Reflect.hasField(FlxG.save.data, 'lowEndChecked'))
+		{
+			Reflect.setField(FlxG.save.data, 'lowEndChecked', true);
+			var totalRamMB:Int = mobile.backend.AndroidNative.getTotalRamMB();
+			var isArmV7:Bool = mobile.backend.AndroidNative.isArmV7();
+			if ((totalRamMB > 0 && totalRamMB < 3072) || isArmV7)
+			{
+				applyLowEndPreset(true);
+				pendingLowEndNotice = true;
+			}
+			FlxG.save.flush();
+		}
+		#end
+
 		applyFramePacing();
 
 		#if (!html5 && !switch)
@@ -647,6 +664,45 @@ class ClientPrefs
 			// Ignore targets that do not expose window frame rate at runtime.
 		}
 		#end
+	}
+
+	public static function applyLowEndPreset(persistToSave:Bool = false):Void
+	{
+		data.lowEndMode = true;
+		data.lowQuality = true;
+		data.antialiasing = false;
+		data.shaders = false;
+		data.framerate = 60;
+		data.splashAlpha = 0;
+		data.comboStacking = false;
+		data.camera3dEnabled = false;
+		data.colMods = false;
+		data.optimizeHolds = true;
+		data.fpsCounterMode = 'Visible No Background';
+		data.showTouchPointer = false;
+
+		normalizeFPSCounterPrefs();
+		if (Main.fpsVar != null)
+			Main.fpsVar.applyPrefs();
+		applyFramePacing();
+
+		if (persistToSave && FlxG.save != null && FlxG.save.data != null)
+		{
+			Reflect.setField(FlxG.save.data, 'lowEndMode', data.lowEndMode);
+			Reflect.setField(FlxG.save.data, 'lowQuality', data.lowQuality);
+			Reflect.setField(FlxG.save.data, 'antialiasing', data.antialiasing);
+			Reflect.setField(FlxG.save.data, 'shaders', data.shaders);
+			Reflect.setField(FlxG.save.data, 'framerate', data.framerate);
+			Reflect.setField(FlxG.save.data, 'splashAlpha', data.splashAlpha);
+			Reflect.setField(FlxG.save.data, 'comboStacking', data.comboStacking);
+			Reflect.setField(FlxG.save.data, 'camera3dEnabled', data.camera3dEnabled);
+			Reflect.setField(FlxG.save.data, 'colMods', data.colMods);
+			Reflect.setField(FlxG.save.data, 'optimizeHolds', data.optimizeHolds);
+			Reflect.setField(FlxG.save.data, 'fpsCounterMode', data.fpsCounterMode);
+			Reflect.setField(FlxG.save.data, 'fpsDebugLevel', data.fpsDebugLevel);
+			Reflect.setField(FlxG.save.data, 'showFPS', data.showFPS);
+			Reflect.setField(FlxG.save.data, 'showTouchPointer', data.showTouchPointer);
+		}
 	}
 
 	public static function normalizeFPSCounterPrefs():Void
