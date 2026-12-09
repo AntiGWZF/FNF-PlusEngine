@@ -296,11 +296,47 @@ jobs:
           EOF
           rm -rf export build ~/.gradle
 
+      - name: Configure Android signing
+        id: signing
+        env:
+          REQUIEM_KEYSTORE_BASE64: ${{ secrets.REQUIEM_KEYSTORE_BASE64 }}
+          REQUIEM_KEYSTORE_PASSWORD: ${{ secrets.REQUIEM_KEYSTORE_PASSWORD }}
+          REQUIEM_KEY_ALIAS: ${{ secrets.REQUIEM_KEY_ALIAS }}
+        run: |
+          if [ -n "$REQUIEM_KEYSTORE_BASE64" ] && [ -n "$REQUIEM_KEYSTORE_PASSWORD" ] && [ -n "$REQUIEM_KEY_ALIAS" ]; then
+            python3 - <<'PY'
+          import base64
+          import os
+          from xml.sax.saxutils import escape
+
+          raw_b64 = "".join(os.environ["REQUIEM_KEYSTORE_BASE64"].split())
+          with open("requiem.keystore", "wb") as f:
+              f.write(base64.b64decode(raw_b64))
+
+          password = escape(os.environ["REQUIEM_KEYSTORE_PASSWORD"], {'"': '&quot;', "'": '&apos;'})
+          alias = escape(os.environ["REQUIEM_KEY_ALIAS"], {'"': '&quot;', "'": '&apos;'})
+          xml = (
+              '<?xml version="1.0" encoding="utf-8"?>\n'
+              '<project>\n'
+              f'\t<certificate path="requiem.keystore" password="{password}" alias="{alias}" alias-password="{password}" />\n'
+              '</project>\n'
+          )
+          with open("signing.xml", "w", encoding="utf-8") as f:
+              f.write(xml)
+          PY
+            chmod 600 requiem.keystore signing.xml
+            echo "signing_flag=-DREQUIEM_SIGNING" >> "$GITHUB_OUTPUT"
+            echo "Configured release signing from GitHub secrets."
+          else
+            echo "::warning::Signing secrets (REQUIEM_KEYSTORE_BASE64, REQUIEM_KEYSTORE_PASSWORD, REQUIEM_KEY_ALIAS) are missing; using debug signing."
+            echo "signing_flag=" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build (${{ matrix.arch }})
         env:
           ANDROID_ABI_FILTER: ${{ matrix.abi_filter }}
         run: |
-          haxelib run lime build Project.xml android ${{ matrix.lime_flags }} --app-version="${APP_VERSION}" -D officialBuild -release -DHXCPP_IGNORE_WARNINGS
+          haxelib run lime build Project.xml android ${{ matrix.lime_flags }} ${{ steps.signing.outputs.signing_flag }} --app-version="${APP_VERSION}" -D officialBuild -release -DHXCPP_IGNORE_WARNINGS
 
       - name: Package and verify APK (${{ matrix.arch }})
         env:
@@ -342,6 +378,21 @@ jobs:
                   print(f"::error::Missing required native library: {required}", file=sys.stderr)
                   sys.exit(1)
           PY
+
+          APKSIGNER="$ANDROID_SDK_ROOT/build-tools/36.0.0/apksigner"
+          if [ ! -x "$APKSIGNER" ]; then
+            APKSIGNER="$(find "$ANDROID_SDK_ROOT/build-tools" -name 'apksigner' -type f | sort -V | tail -n 1)"
+          fi
+          if [ -z "$APKSIGNER" ] || [ ! -x "$APKSIGNER" ]; then
+            echo "::error::apksigner was not found under $ANDROID_SDK_ROOT/build-tools"
+            exit 1
+          fi
+          echo "=== Verifying APK signature ($APK_NAME) ==="
+          cert_output="$("$APKSIGNER" verify --print-certs "dist/$APK_NAME")"
+          echo "$cert_output"
+          echo "=== Certificate SHA-256 ==="
+          echo "$cert_output" | grep -i "SHA-256" || true
+          rm -f requiem.keystore signing.xml
 
       - name: Upload artifact (${{ matrix.arch }})
         uses: actions/upload-artifact@v7

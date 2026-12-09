@@ -33,3 +33,8 @@ art/build_html-debug.bat
 
 # We don't want this
 assets/shared/scripts/classes/*
+
+# Android signing (never commit)
+*.keystore
+*.jks
+signing.xml

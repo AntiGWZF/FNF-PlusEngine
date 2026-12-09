@@ -114,6 +114,7 @@ jobs:
     needs: check_platforms
     if: needs.check_platforms.outputs.build_android == 'true'
     uses: ./.github/workflows/build-ubuntu.yml
+    secrets: inherit
     with:
       target: build_android
       dev_build: ${{ needs.check_platforms.outputs.dev_build == 'true' }}

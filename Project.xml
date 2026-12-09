@@ -191,9 +191,6 @@
 	<!-- pretty (haxeflixel default), indent, classic (haxe compiler default) -->
 	<haxedef name="message.reporting" value="pretty" />
 
-	<!-- Do whatever you want I'm tired uninstall and install everytime -->
-	<certificate path="key.keystore" password="plusengine" alias="psychplus" alias-password="plusengine" if="android" unless="debug" />
-
 	<!-- Category Type for Apple Systems -->
 	<config:ios category_type="public.app-category.music-games" />
 	<config:mac category_type="public.app-category.music-games" />
@@ -243,6 +240,7 @@
 	<icon path="art/icons/iconALT.png" if="ios"/>
 
 	<section if="android">
+		<include path="signing.xml" if="REQUIEM_SIGNING" unless="debug" />
 		<assets path="art/icons/android/res" rename="app/src/main/res" type="template" />
 		<include path="source/mobile/include_android.xml" />
 	</section>
