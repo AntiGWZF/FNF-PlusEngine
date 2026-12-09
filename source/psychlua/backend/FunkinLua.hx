@@ -2212,7 +2212,7 @@ class FunkinLua
 			backend.MemoryManager.clearShaders();
 		});
 
-		addLocalCallback("autoMonitorMemory", function(?thresholdMB:Float = 500)
+		addLocalCallback("autoMonitorMemory", function(?thresholdMB:Float = 380)
 		{
 			backend.MemoryManager.autoMonitor(thresholdMB);
 		});

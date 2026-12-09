@@ -102,7 +102,7 @@ import mobile.backend.PsychJNI;
 	public var antialiasing:Bool = true;
 	public var lowQuality:Bool = false;
 	public var shaders:Bool = true;
-	public var cacheOnGPU:Bool = #if android false #else true #end; // Disabled by default on Android to avoid Mali GPU texture stalls
+	public var cacheOnGPU:Bool = true; // Hardware acceleration / GPU texture caching (ahorra RAM, también en Android)
 	public var camZooms:Bool = true;
 	public var hideHud:Bool = false;
 	public var healthBarAlpha:Float = 1;
@@ -475,19 +475,6 @@ class ClientPrefs
 			Reflect.setField(FlxG.save.data, 'sustainSplashDefaulted', true);
 			FlxG.save.flush();
 		}
-
-		#if mobile
-		// The buttons previously shipped hidden by default, which left trace and
-		// scripted-state recovery inaccessible on touch-only devices. Enable them
-		// once; the mobile option remains user-controllable afterwards.
-		if (!Reflect.hasField(FlxG.save.data, 'mobileDebugButtonsDefaulted'))
-		{
-			data.showMobileDebugButtons = true;
-			Reflect.setField(FlxG.save.data, 'showMobileDebugButtons', true);
-			Reflect.setField(FlxG.save.data, 'mobileDebugButtonsDefaulted', true);
-			FlxG.save.flush();
-		}
-		#end
 
 		if (!Reflect.hasField(FlxG.save.data, 'fpsCounterMode'))
 		{
