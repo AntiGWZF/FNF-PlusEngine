@@ -24,7 +24,7 @@ class PlusFlxMacro
 	public static macro function buildFlxSprite():Array<Field>
 	{
 		var fields:Array<Field> = Context.getBuildFields();
-		if (!hasField(fields, "getCamerasLegacy"))
+		if (!hasField(fields, "getCamerasLegacy") && !hasFieldInSuper("getCamerasLegacy"))
 		{
 			fields.push({
 				name: "getCamerasLegacy",
@@ -43,7 +43,7 @@ class PlusFlxMacro
 	public static macro function buildFlxPath():Array<Field>
 	{
 		var fields:Array<Field> = Context.getBuildFields();
-		if (!hasField(fields, "drawDebugOnCamera"))
+		if (!hasField(fields, "drawDebugOnCamera") && !hasFieldInSuper("drawDebugOnCamera"))
 		{
 			var body:Expr = if (Context.defined("FLX_DEBUG")) macro drawDebug(camera) else macro {};
 			fields.push({
@@ -65,6 +65,23 @@ class PlusFlxMacro
 		for (field in fields)
 			if (field.name == name)
 				return true;
+		return false;
+	}
+
+	static function hasFieldInSuper(name:String):Bool
+	{
+		var cls = Context.getLocalClass();
+		if (cls == null)
+			return false;
+		var sup = cls.get().superClass;
+		while (sup != null)
+		{
+			var supType = sup.t.get();
+			for (f in supType.fields.get())
+				if (f.name == name)
+					return true;
+			sup = supType.superClass;
+		}
 		return false;
 	}
 }
