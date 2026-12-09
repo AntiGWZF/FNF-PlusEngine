@@ -285,6 +285,9 @@ class TypedTouchButton<T:FlxSprite> extends FlxSprite implements IFlxInput
 
 		for (camera in cameras)
 		{
+			// Al salir rápido de una canción la cámara puede estar ya destruida (scroll == null): ignorarla
+			if (camera == null || camera.scroll == null)
+				continue;
 			#if mac
 			var button = FlxMouseButton.getByID(FlxMouseButtonID.LEFT);
 			if (checkInput(FlxG.mouse, button, button.justPressedPosition, camera))
