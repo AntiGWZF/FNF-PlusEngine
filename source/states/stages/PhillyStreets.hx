@@ -261,6 +261,17 @@ class PhillyStreets extends BaseStage
 		{
 			#if VIDEOS_ALLOWED
 			game.startVideo(videoName);
+			// Si el video no se encontró (p. ej. en Android va dentro del APK), saltar la cutscene en vez de crashear
+			if (game.videoCutscene == null)
+			{
+				// Igual que sin videos: esperar un frame para que los sprites estén listos
+				new FlxTimer().start(0.0, function(tmr:FlxTimer)
+				{
+					videoEnded = true;
+					videoCutscene();
+				});
+				return;
+			}
 			game.videoCutscene.finishCallback = game.videoCutscene.onSkip = function()
 			{
 				videoEnded = true;
