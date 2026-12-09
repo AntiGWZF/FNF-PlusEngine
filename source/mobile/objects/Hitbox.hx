@@ -44,7 +44,9 @@ class Hitbox extends MobileInputManager implements IMobileControls
 				storedButtonsIDs.set(button, Reflect.getProperty(field, 'IDs'));
 		}
 
-		usesSafeStripLayout = !arrowsLayout && extraMode != NONE;
+		// Estilo Sonic.exe Unofficial: 4 carriles a lo alto con un hueco al centro (ahí van los botones extra)
+		final splitLayout:Bool = !arrowsLayout && ClientPrefs.data.hitboxType == "Sonic (Arrows)";
+		usesSafeStripLayout = !arrowsLayout && !splitLayout && extraMode != NONE;
 
 		final offsetFir:Float = currentOffsetFir();
 		final offsetSec:Float = currentOffsetSec();
@@ -65,6 +67,29 @@ class Hitbox extends MobileInputManager implements IMobileControls
 				FlxG.height, 0xFF12FA05, 'UP'));
 			add(buttonRight = createHint(SCREEN_MIDDLE + (ARROW_DISTANCE * 1.5) - (ARROW_HITBOX_SIZE / 2) + ARROW_SPREAD, 0, ARROW_HITBOX_SIZE,
 				FlxG.height, 0xFFF9393F, 'RIGHT'));
+		}
+		else if (splitLayout)
+		{
+			final GAP:Int = 200; // ancho del hueco central (en pixeles del juego, de 1280)
+			final laneW:Int = Std.int((FlxG.width - GAP) / 4);
+			final gapX:Int = laneW * 2;
+			final rightX:Int = gapX + GAP;
+			final halfH:Int = Std.int(FlxG.height / 2);
+
+			add(buttonLeft  = createHint(0, 0, laneW, FlxG.height, 0xFFC24B99, 'LEFT'));
+			add(buttonDown  = createHint(laneW, 0, laneW, FlxG.height, 0xFF00FFFF, 'DOWN'));
+			add(buttonUp    = createHint(rightX, 0, laneW, FlxG.height, 0xFF12FA05, 'UP'));
+			add(buttonRight = createHint(rightX + laneW, 0, FlxG.width - (rightX + laneW), FlxG.height, 0xFFF9393F, 'RIGHT'));
+
+			switch (extraMode)
+			{
+				case SINGLE:
+					add(buttonExtra = createHint(gapX, 0, GAP, FlxG.height, 0xFF0066FF, 'S'));
+				case DOUBLE:
+					add(buttonExtra  = createHint(gapX, 0, GAP, halfH, 0xFF0066FF, 'S'));
+					add(buttonExtra2 = createHint(gapX, halfH, GAP, FlxG.height - halfH, 0xA6FF00, 'G'));
+				default: // sin extras: el hueco queda libre para no tocar carriles por error
+			}
 		}
 		else
 		{

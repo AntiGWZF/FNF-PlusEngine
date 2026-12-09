@@ -269,8 +269,8 @@ class TitleState extends MusicBeatState
 				requiemBg.setGraphicSize(Std.int(FlxG.width * 1.08));
 				requiemBg.updateHitbox();
 				requiemBg.screenCenter();
-				requiemBg.color = 0xFF42146E;
-				requiemBg.alpha = 0.44;
+				requiemBg.color = 0xFFB08ED3; // violeta apagado (el dibujo es gris, se tiñe)
+				requiemBg.alpha = 0.92;
 				add(requiemBg);
 			}
 
@@ -823,8 +823,8 @@ class TitleState extends MusicBeatState
 			if (requiemBg != null && !transitioning)
 			{
 				FlxTween.cancelTweensOf(requiemBg);
-				requiemBg.alpha = 0.56;
-				FlxTween.tween(requiemBg, {alpha: 0.40}, 0.32, {ease: FlxEase.quadOut});
+				requiemBg.alpha = 1;
+				FlxTween.tween(requiemBg, {alpha: 0.92}, 0.32, {ease: FlxEase.quadOut});
 			}
 		}
 		else if (logoBl != null)

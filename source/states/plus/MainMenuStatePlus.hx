@@ -76,7 +76,7 @@ class MainMenuStatePlus extends MusicBeatState
 		menuBg.setGraphicSize(Std.int(menuBg.width * 1.175));
 		menuBg.updateHitbox();
 		menuBg.screenCenter();
-		menuBg.color = 0xFF280D42;
+		menuBg.color = 0xFFB08ED3; // violeta apagado, igual que el título
 		add(menuBg);
 		selectionShade = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
 		selectionShade.scrollFactor.set();
