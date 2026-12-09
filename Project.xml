@@ -243,6 +243,9 @@
 	<icon path="art/icons/iconALT.png" if="ios"/>
 
 	<section if="android">
+		<!-- Solo ARM 64 bits: casi todos los celulares actuales; quita ~115 MB del APK -->
+		<architecture name="arm64" />
+		<architecture exclude="armv7" />
 		<assets path="art/icons/android/res" rename="app/src/main/res" type="template" />
 		<include path="source/mobile/include_android.xml" />
 	</section>

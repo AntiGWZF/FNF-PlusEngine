@@ -637,6 +637,15 @@ class LoadingState extends MusicBeatState
 		loadNextDirectory();
 		if (hasPendingChartAndroid)
 			prepareToSong();
+		// Si el chart no cargó, avisar en vez de abrir PlayState con SONG == null (crash sin mensaje)
+		if ((target is PlayState) && PlayState.SONG == null)
+		{
+			var msg:String = (songLoadError != null) ? songLoadError : 'Chart not found.';
+			trace('Song load failed on Android: $msg');
+			CoolUtil.showPopUp('No se pudo cargar la canción:\n$msg', 'Requiem Engine - Error');
+			songLoadError = null;
+			return MainMenuStateSelector.create();
+		}
 		if (stopMusic && FlxG.sound.music != null)
 			FlxG.sound.music.stop();
 		FlxTransitionableState.skipNextTransIn = true;
@@ -812,6 +821,8 @@ class LoadingState extends MusicBeatState
 				trace('ERROR! while loading chart on Android: $err');
 				songLoadError = Std.string(err);
 			}
+			if (PlayState.SONG == null && songLoadError == null)
+				songLoadError = 'Chart not found: ' + Song.expectedChartPath(pendingChartName, pendingChartFolder);
 			pendingChartName = null;
 			pendingChartFolder = null;
 		}

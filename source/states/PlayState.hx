@@ -884,7 +884,8 @@ class PlayState extends MusicBeatState
 		initBreakTimerHud();
 
 		if(eventNotes.length < 1) checkEventNote();
-		versionText.cameras = [camOther];
+		if (versionText != null)
+			versionText.cameras = [camOther];
 	}
 
 	function relayoutHud():Void
@@ -950,11 +951,6 @@ class PlayState extends MusicBeatState
 			return;
 		mcInitDone = true;
 
-		#if android
-		if (SONG == null || SONG.useModcharts != true)
-			modchartManagerEnabled = false;
-		#end
-
 		if (!modchartManagerEnabled)
 			return;
 
@@ -991,11 +987,6 @@ class PlayState extends MusicBeatState
 	#if MODCHART_ALLOWED
 	function ensureModchartManager():Void
 	{
-		#if android
-		if (SONG == null || SONG.useModcharts != true)
-			modchartManagerEnabled = false;
-		#end
-
 		if (!modchartManagerEnabled)
 			return;
 		if (!generatedMusic)
