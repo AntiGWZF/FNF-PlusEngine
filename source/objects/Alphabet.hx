@@ -294,9 +294,23 @@ class AlphaCharacter extends FlxSprite
 		cachedAlphabetFrames = null;
 	}
 
+	// La limpieza de memoria entre canciones puede destruir el gráfico aunque la caché siga apuntando a él
+	static function alphabetCacheValid():Bool
+	{
+		if (cachedAlphabetFrames == null)
+			return false;
+		var g = cachedAlphabetFrames.parent;
+		if (cachedAlphabetFrames.frames == null || g == null || g.bitmap == null)
+		{
+			cachedAlphabetFrames = null;
+			return false;
+		}
+		return true;
+	}
+
 	public static function getAlphabetFrames(request:String = 'alphabet'):FlxAtlasFrames
 	{
-		if (cachedAlphabetFrames != null && cachedAlphabetRequest == request)
+		if (alphabetCacheValid() && cachedAlphabetRequest == request)
 			return cachedAlphabetFrames;
 
 		var atlasPath:String = Paths.getPath('images/$request.xml', TEXT);
@@ -367,7 +381,7 @@ class AlphaCharacter extends FlxSprite
 
 	static function getSharedAlphabetFrames():FlxAtlasFrames
 	{
-		if (cachedAlphabetFrames != null && cachedAlphabetRequest == 'assets/shared/images/alphabet')
+		if (alphabetCacheValid() && cachedAlphabetRequest == 'assets/shared/images/alphabet')
 			return cachedAlphabetFrames;
 
 		var imagePath:String = Paths.getSharedPath('images/alphabet.png');
