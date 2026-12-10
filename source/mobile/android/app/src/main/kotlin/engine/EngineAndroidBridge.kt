@@ -154,6 +154,14 @@ object EngineAndroidBridge {
 				val expectedBytes = expectedLong.toInt()
 				if (bmp.byteCount != expectedBytes) return null
 
+				// Copiar primero a un buffer directo (memoria nativa). copyPixelsToBuffer sobre un
+				// ByteBuffer.wrap(array, 8, n) cerraba el juego en armv7 (SIGSEGV liberando el array en ART).
+				val direct = ByteBuffer.allocateDirect(expectedBytes)
+				bmp.copyPixelsToBuffer(direct)
+				bmp.recycle()
+				workingBitmap = null
+				direct.rewind()
+
 				val out = ByteArray(8 + expectedBytes)
 				out[0] = (width and 0xFF).toByte()
 				out[1] = ((width ushr 8) and 0xFF).toByte()
@@ -164,8 +172,7 @@ object EngineAndroidBridge {
 				out[6] = ((height ushr 16) and 0xFF).toByte()
 				out[7] = ((height ushr 24) and 0xFF).toByte()
 
-				val pixelBuffer = ByteBuffer.wrap(out, 8, expectedBytes)
-				bmp.copyPixelsToBuffer(pixelBuffer)
+				direct.get(out, 8, expectedBytes)
 				out
 			} finally {
 				workingBitmap?.let {
