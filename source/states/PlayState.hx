@@ -385,6 +385,9 @@ class PlayState extends MusicBeatState
 
 	private static var _lastLoadedModDirectory:String = '';
 	public static var nextReloadAll:Bool = false;
+	#if android
+	public static var clearMemoryBeforeLoad:Bool = false;
+	#end
 
 	public var luaTouchPad:TouchPad;
 	var gameplayStateGuard:backend.GameplayStateGuard;
@@ -395,10 +398,28 @@ class PlayState extends MusicBeatState
 		gameplayStateGuard = new backend.GameplayStateGuard();
 		_lastLoadedModDirectory = Mods.currentModDirectory;
 		NoteSplash.clearCache();
+		#if android
+		var didRestartCleanup:Bool = clearMemoryBeforeLoad;
+		clearMemoryBeforeLoad = false;
+		if (didRestartCleanup)
+		{
+			Paths.clearTempFramesCache();
+			Paths.clearStoredMemory();
+			Paths.clearUnusedMemory(true);
+			backend.MemoryManager.flushGameplayDeferrals('song restart');
+			backend.MemoryUtil.collect(true);
+		}
+		else
+		#end
 		Paths.clearStoredMemory();
 		if(nextReloadAll)
 		{
+			#if android
+			if (!didRestartCleanup)
+				Paths.clearUnusedMemory(true);
+			#else
 			Paths.clearUnusedMemory();
+			#end
 			Language.reloadPhrases();
 		}
 		nextReloadAll = false;
@@ -4086,8 +4107,13 @@ class PlayState extends MusicBeatState
 					FlxG.sound.music.stop();
 
 					canResync = false;
+					#if android
+					LoadingState.deferSongPreload = true;
+					LoadingState.loadAndSwitchState(new PlayState(), false, true);
+					#else
 					LoadingState.prepareToSong();
 					LoadingState.loadAndSwitchState(new PlayState(), false, false);
+					#end
 				}
 			}
 			else
@@ -5591,6 +5617,15 @@ class PlayState extends MusicBeatState
 		#end
 
 		super.destroy();
+		#if android
+		if (modchartSprites != null)
+		{
+			for (spr in modchartSprites)
+				if (spr != null && spr.graphic != null)
+					spr.destroy();
+			modchartSprites.clear();
+		}
+		#end
 	}
 
 	#if MODCHART_ALLOWED

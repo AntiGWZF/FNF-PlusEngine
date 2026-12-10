@@ -502,8 +502,13 @@ class FreeplayState extends MusicBeatState
 				trace('CHANGED MOD DIRECTORY, RELOADING STUFF');
 				Paths.freeGraphicsFromMemory();
 			}
+			#if android
+			LoadingState.deferSongPreload = true;
+			LoadingState.loadAndSwitchState(new PlayState());
+			#else
 			LoadingState.prepareToSong();
 			LoadingState.loadAndSwitchState(new PlayState());
+			#end
 			#if !SHOW_LOADING_SCREEN FlxG.sound.music.stop(); #end
 			stopMusicPlay = true;
 

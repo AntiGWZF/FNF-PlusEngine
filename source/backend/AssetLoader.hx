@@ -5,7 +5,14 @@ import openfl.utils.AssetType;
 import openfl.utils.Assets as OpenFlAssets;
 import flash.media.Sound;
 import haxe.ds.WeakMap;
+import haxe.io.Bytes;
 import lime.utils.Assets;
+#if android
+import lime.graphics.Image;
+import lime.graphics.ImageBuffer;
+import lime.graphics.PixelFormat;
+import lime.utils.UInt8Array;
+#end
 import lime.media.AudioBuffer;
 import lime.media.AudioSource;
 import lime.media.vorbis.VorbisFile;
@@ -30,6 +37,197 @@ class AssetLoader
 	static final analyzerLock:sys.thread.Mutex = new sys.thread.Mutex();
 	#end
 	static inline final MAX_ANALYZER_BYTES:Int = 64 * 1024 * 1024;
+	#end
+
+	#if android
+	static final subsampledBitmapMeta:WeakMap<BitmapData, SubsampledBitmapMeta> = new WeakMap<BitmapData, SubsampledBitmapMeta>();
+	#if target.threaded
+	static final subsampledMetaLock:sys.thread.Mutex = new sys.thread.Mutex();
+	#end
+
+	public static function consumeSubsampledMeta(bitmap:BitmapData):Null<SubsampledBitmapMeta>
+	{
+		if (bitmap == null)
+			return null;
+		#if target.threaded
+		subsampledMetaLock.acquire();
+		#end
+		var meta:Null<SubsampledBitmapMeta> = subsampledBitmapMeta.get(bitmap);
+		if (meta != null)
+			subsampledBitmapMeta.remove(bitmap);
+		#if target.threaded
+		subsampledMetaLock.release();
+		#end
+		return meta;
+	}
+
+	static function recordSubsampledMeta(bitmap:BitmapData, origWidth:Int, origHeight:Int):Void
+	{
+		if (bitmap == null)
+			return;
+		#if target.threaded
+		subsampledMetaLock.acquire();
+		#end
+		subsampledBitmapMeta.set(bitmap, {origWidth: origWidth, origHeight: origHeight});
+		#if target.threaded
+		subsampledMetaLock.release();
+		#end
+	}
+
+	static function readImageHeaderFromBytes(bytes:Bytes):Null<ImageHeaderSize>
+	{
+		if (bytes == null || bytes.length < 24)
+			return null;
+
+		// PNG: 8-byte signature + IHDR chunk (width at 16..19, height at 20..23 big-endian)
+		if (bytes.get(0) == 0x89 && bytes.get(1) == 0x50 && bytes.get(2) == 0x4E && bytes.get(3) == 0x47
+			&& bytes.get(4) == 0x0D && bytes.get(5) == 0x0A && bytes.get(6) == 0x1A && bytes.get(7) == 0x0A)
+		{
+			if (bytes.get(12) == 0x49 && bytes.get(13) == 0x48 && bytes.get(14) == 0x44 && bytes.get(15) == 0x52)
+			{
+				var w:Int = (bytes.get(16) << 24) | (bytes.get(17) << 16) | (bytes.get(18) << 8) | bytes.get(19);
+				var h:Int = (bytes.get(20) << 24) | (bytes.get(21) << 16) | (bytes.get(22) << 8) | bytes.get(23);
+				if (w > 0 && h > 0 && w <= 65536 && h <= 65536)
+					return {width: w, height: h};
+			}
+			return null;
+		}
+
+		// JPEG: SOI (0xFF 0xD8) followed by SOF markers
+		if (bytes.get(0) == 0xFF && bytes.get(1) == 0xD8)
+		{
+			var pos:Int = 2;
+			var len:Int = bytes.length;
+			while (pos + 1 < len)
+			{
+				while (pos < len && bytes.get(pos) != 0xFF)
+					pos++;
+				while (pos < len && bytes.get(pos) == 0xFF)
+					pos++;
+				if (pos >= len)
+					break;
+
+				var marker:Int = bytes.get(pos++);
+				if (marker == 0x00 || marker == 0x01 || (marker >= 0xD0 && marker <= 0xD8))
+					continue;
+				if (marker == 0xD9 || marker == 0xDA)
+					break;
+				if (pos + 2 > len)
+					break;
+
+				var segLen:Int = (bytes.get(pos) << 8) | bytes.get(pos + 1);
+				if (segLen < 2 || pos + segLen > len)
+					break;
+
+				var isSof:Bool = (marker >= 0xC0 && marker <= 0xC3)
+					|| (marker >= 0xC5 && marker <= 0xC7)
+					|| (marker >= 0xC9 && marker <= 0xCB)
+					|| (marker >= 0xCD && marker <= 0xCF);
+				if (isSof && segLen >= 7)
+				{
+					var h:Int = (bytes.get(pos + 3) << 8) | bytes.get(pos + 4);
+					var w:Int = (bytes.get(pos + 5) << 8) | bytes.get(pos + 6);
+					if (w > 0 && h > 0 && w <= 65536 && h <= 65536)
+						return {width: w, height: h};
+					return null;
+				}
+				pos += segLen;
+			}
+		}
+
+		return null;
+	}
+
+	#if MODS_ALLOWED
+	static function readImageHeaderFromFile(path:String):Null<ImageHeaderSize>
+	{
+		var input:sys.io.FileInput = null;
+		try
+		{
+			input = File.read(path, true);
+			var buf:Bytes = Bytes.alloc(24);
+			var got:Int = input.readBytes(buf, 0, 24);
+			if (got < 24)
+			{
+				input.close();
+				return null;
+			}
+			// PNG header fits completely in the first 24 bytes
+			if (buf.get(0) == 0x89 && buf.get(1) == 0x50)
+			{
+				input.close();
+				return readImageHeaderFromBytes(buf);
+			}
+			// JPEG: read up to 64 KB to locate SOF marker
+			if (buf.get(0) == 0xFF && buf.get(1) == 0xD8)
+			{
+				var fileSize:Int = FileSystem.stat(path).size;
+				var readSize:Int = Std.int(Math.min(fileSize, 65536));
+				var jpgBuf:Bytes = Bytes.alloc(readSize);
+				jpgBuf.blit(0, buf, 0, 24);
+				var offset:Int = 24;
+				while (offset < readSize)
+				{
+					var chunk:Int = input.readBytes(jpgBuf, offset, readSize - offset);
+					if (chunk <= 0)
+						break;
+					offset += chunk;
+				}
+				input.close();
+				return readImageHeaderFromBytes(jpgBuf);
+			}
+			input.close();
+		}
+		catch (_:Dynamic)
+		{
+			if (input != null)
+				try input.close() catch (_:Dynamic) {}
+		}
+		return null;
+	}
+	#end
+
+	static function computeSampleSize(width:Int, height:Int, maxTexSize:Int):Int
+	{
+		var sampleSize:Int = 1;
+		while ((width / sampleSize) > maxTexSize || (height / sampleSize) > maxTexSize)
+			sampleSize <<= 1;
+		return sampleSize;
+	}
+
+	static function decodeSubsampledFromBytes(bytes:Bytes, origWidth:Int, origHeight:Int, maxTexSize:Int, path:String):BitmapData
+	{
+		if (bytes == null || bytes.length == 0)
+			return null;
+
+		var sampleSize:Int = computeSampleSize(origWidth, origHeight, maxTexSize);
+		if (sampleSize <= 1)
+			return null;
+
+		try
+		{
+			var decoded = mobile.backend.AndroidNative.decodeSubsampledImage(bytes, sampleSize);
+			if (decoded == null || decoded.bytes == null || decoded.width <= 0 || decoded.height <= 0)
+				return null;
+
+			var imgBuffer:ImageBuffer = new ImageBuffer(UInt8Array.fromBytes(decoded.bytes), decoded.width, decoded.height, 32, PixelFormat.RGBA32);
+			imgBuffer.premultiplied = true;
+			imgBuffer.transparent = true;
+			var img:Image = new Image(imgBuffer, 0, 0, decoded.width, decoded.height);
+			var bmp:BitmapData = BitmapData.fromImage(img);
+			if (bmp == null || bmp.width <= 0 || bmp.height <= 0)
+				return null;
+
+			recordSubsampledMeta(bmp, origWidth, origHeight);
+			trace('[Textura reducida al decodificar] $path: ${origWidth}x${origHeight} -> ${bmp.width}x${bmp.height} (inSampleSize $sampleSize)');
+			return bmp;
+		}
+		catch (e:Dynamic)
+		{
+			trace('Subsampled decode fallback for $path: $e');
+		}
+		return null;
+	}
 	#end
 
 	static inline function lockAnalyzer():Void
@@ -127,11 +325,32 @@ class AssetLoader
 		if (path == null || path.length == 0)
 			return null;
 
+		#if android
+		var canSubsample:Bool = (ClientPrefs.data != null && ClientPrefs.data.downscaleLargeTextures);
+		var maxTexSize:Int = (ClientPrefs.data != null && ClientPrefs.data.lowEndMode) ? 2048 : 4096;
+		#end
+
 		#if MODS_ALLOWED
 		try
 		{
 			if (FileSystem.exists(path))
+			{
+				#if android
+				if (canSubsample)
+				{
+					var header:Null<ImageHeaderSize> = readImageHeaderFromFile(path);
+					if (header != null && (header.width > maxTexSize || header.height > maxTexSize))
+					{
+						var fileBytes:Bytes = File.getBytes(path);
+						var subsampled:BitmapData = decodeSubsampledFromBytes(fileBytes, header.width, header.height, maxTexSize, path);
+						fileBytes = null;
+						if (subsampled != null)
+							return subsampled;
+					}
+				}
+				#end
 				return BitmapData.fromFile(path);
+			}
 		}
 		catch (_:Dynamic)
 		{
@@ -140,7 +359,38 @@ class AssetLoader
 		try
 		{
 			if (OpenFlAssets.exists(path, IMAGE))
+			{
+				#if android
+				if (canSubsample)
+				{
+					var assetBytes:Bytes = Assets.getBytes(path);
+					if (assetBytes == null)
+					{
+						var openflBytes = OpenFlAssets.getBytes(path);
+						if (openflBytes != null)
+							assetBytes = openflBytes;
+					}
+					if (assetBytes != null)
+					{
+						var header:Null<ImageHeaderSize> = readImageHeaderFromBytes(assetBytes);
+						if (header != null && (header.width > maxTexSize || header.height > maxTexSize))
+						{
+							var subsampled:BitmapData = decodeSubsampledFromBytes(assetBytes, header.width, header.height, maxTexSize, path);
+							if (subsampled != null)
+								return subsampled;
+						}
+						var fullImg:Image = Image.fromBytes(assetBytes);
+						if (fullImg != null)
+						{
+							var decodedBmp:BitmapData = BitmapData.fromImage(fullImg);
+							if (decodedBmp != null && decodedBmp.width > 0 && decodedBmp.height > 0)
+								return decodedBmp;
+						}
+					}
+				}
+				#end
 				return OpenFlAssets.getBitmapData(path);
+			}
 		}
 		catch (_:Dynamic)
 		{
@@ -396,5 +646,10 @@ class AssetLoader
 
 #if (lime_vorbis && sys)
 private typedef AnalyzerPreparation = {decoded:Null<AudioBuffer>, finished:Bool};
+#end
+
+#if android
+private typedef ImageHeaderSize = {width:Int, height:Int};
+typedef SubsampledBitmapMeta = {origWidth:Int, origHeight:Int};
 #end
 

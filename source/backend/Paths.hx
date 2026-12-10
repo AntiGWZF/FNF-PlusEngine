@@ -582,8 +582,19 @@ class Paths
 				return null;
 			}
 
+			#if android
+			var cpuSubMeta = AssetLoader.consumeSubsampledMeta(bitmap);
+			#end
+
 			missingBitmapCache.remove(resolvedFile);
 			var cpuGraph:FlxGraphic = AssetCache.cacheBitmap(cpuCacheKey, bitmap, false);
+			#if android
+			if (cpuSubMeta != null && cpuGraph != null)
+			{
+				cpuGraph.width = cpuSubMeta.origWidth;
+				cpuGraph.height = cpuSubMeta.origHeight;
+			}
+			#end
 			currentTrackedAssets = AssetCache.currentTrackedAssets;
 			localTrackedAssets = AssetCache.localTrackedAssets;
 			return cpuGraph;
@@ -630,6 +641,16 @@ class Paths
 		var origHeight:Int = bitmap.height;
 		var wasDownscaled:Bool = false;
 
+		#if android
+		var subsampledMeta = AssetLoader.consumeSubsampledMeta(bitmap);
+		if (subsampledMeta != null)
+		{
+			origWidth = subsampledMeta.origWidth;
+			origHeight = subsampledMeta.origHeight;
+			wasDownscaled = true;
+		}
+		#end
+
 		#if mobile
 		if (ClientPrefs.data != null && ClientPrefs.data.downscaleLargeTextures)
 		{
@@ -647,9 +668,10 @@ class Paths
 				var mat:Matrix = new Matrix();
 				mat.scale(targetW / bitmap.width, targetH / bitmap.height);
 				scaled.draw(bitmap, mat, null, null, null, true);
-				if (resolvedFile != null)
+				if (resolvedFile != null #if android || subsampledMeta != null #end)
 				{
-					OpenFlAssets.cache.removeBitmapData(resolvedFile);
+					if (resolvedFile != null)
+						OpenFlAssets.cache.removeBitmapData(resolvedFile);
 					bitmap.dispose();
 				}
 				bitmap = scaled;

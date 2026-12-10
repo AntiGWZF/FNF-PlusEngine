@@ -328,6 +328,11 @@ class MusicBeatState extends BaseMusicBeatState
 
 	public static function resetState()
 	{
+		#if android
+		if (Std.isOfType(FlxG.state, states.PlayState))
+			states.PlayState.clearMemoryBeforeLoad = true;
+		#end
+
 		// Call scripts before resetting - they can stop the default transition
 		var globalResult = callOnGlobalScript('onResetState');
 

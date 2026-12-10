@@ -45,6 +45,23 @@ class LoadingState extends MusicBeatState
 
 	// Timeout system
 	public static var returnState:FlxState = null; // Estado al que volver si falla la carga
+	#if android
+	public static var deferSongPreload:Bool = false;
+
+	/**
+	 * Libera las texturas y memoria de la canción anterior DESPUÉS de que el estado
+	 * previo fue destruido y ANTES de comenzar a precargar la nueva canción.
+	 */
+	public static function releasePreviousSongMemory():Void
+	{
+		NoteSplash.clearCache();
+		Paths.clearTempFramesCache();
+		Paths.clearStoredMemory();
+		Paths.clearUnusedMemory(true);
+		backend.MemoryManager.flushGameplayDeferrals('song transition');
+		backend.MemoryUtil.collect(true);
+	}
+	#end
 
 	public var loadingTimer:Float = 0; // Contador de tiempo de carga
 	public var timeoutWarning:FlxText; // Mensaje de advertencia
@@ -98,6 +115,14 @@ class LoadingState extends MusicBeatState
 
 	override function create()
 	{
+		#if android
+		if (deferSongPreload)
+		{
+			deferSongPreload = false;
+			releasePreviousSongMemory();
+			prepareToSong();
+		}
+		#end
 		persistentUpdate = true;
 		barGroup = new FlxSpriteGroup();
 		add(barGroup);
@@ -513,6 +538,9 @@ class LoadingState extends MusicBeatState
 		pendingChartName = null;
 		pendingChartFolder = null;
 		songLoadError = null;
+		#if android
+		deferSongPreload = false;
+		#end
 
 		FlxTransitionableState.skipNextTransIn = true;
 		if (threadPool != null)
@@ -644,6 +672,14 @@ class LoadingState extends MusicBeatState
 
 		LoadingState.isIntrusive = intrusive;
 		loadNextDirectory();
+		#if android
+		if (intrusive && (hasPendingChart || deferSongPreload))
+		{
+			// Espera a LoadingState.create() para liberar el estado y texturas anteriores antes de precargar
+			deferSongPreload = true;
+			return new LoadingState(target, stopMusic);
+		}
+		#end
 		if (hasPendingChart)
 			prepareToSong();
 		else

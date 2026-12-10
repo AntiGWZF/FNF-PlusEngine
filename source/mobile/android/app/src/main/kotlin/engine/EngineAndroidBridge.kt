@@ -6,6 +6,8 @@ import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInfo
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.Bundle
 import android.os.Process
@@ -64,6 +66,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.haxe.extension.Extension
 import java.io.File
+import java.nio.ByteBuffer
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -108,6 +111,70 @@ object EngineAndroidBridge {
 		}.onFailure {
 			Log.e(TAG, "Failed to query device total RAM.", it)
 		}.getOrDefault(-1)
+	}
+
+	@JvmStatic
+	external fun nativeInitBridge()
+
+	@JvmStatic
+	fun initNativeBridge(): Boolean {
+		return runCatching {
+			nativeInitBridge()
+			true
+		}.onFailure {
+			Log.e(TAG, "Failed to initialize native JNI bridge.", it)
+		}.getOrDefault(false)
+	}
+
+	@JvmStatic
+	fun decodeSubsampled(data: ByteArray?, inSampleSize: Int): ByteArray? {
+		if (data == null || data.isEmpty()) return null
+		val safeSample = if (inSampleSize < 1) 1 else inSampleSize
+		return runCatching {
+			val opts = BitmapFactory.Options().apply {
+				this.inSampleSize = safeSample
+				this.inPreferredConfig = Bitmap.Config.ARGB_8888
+				this.inPremultiplied = true
+				this.inScaled = false
+			}
+			var workingBitmap: Bitmap? = BitmapFactory.decodeByteArray(data, 0, data.size, opts) ?: return null
+			try {
+				val current = workingBitmap ?: return null
+				if (current.config != Bitmap.Config.ARGB_8888) {
+					val converted = current.copy(Bitmap.Config.ARGB_8888, false)
+					current.recycle()
+					workingBitmap = converted
+				}
+				val bmp = workingBitmap ?: return null
+				val width = bmp.width
+				val height = bmp.height
+				if (width <= 0 || height <= 0) return null
+				val expectedLong = width.toLong() * height.toLong() * 4L
+				if (expectedLong <= 0L || expectedLong > Int.MAX_VALUE - 8L) return null
+				val expectedBytes = expectedLong.toInt()
+				if (bmp.byteCount != expectedBytes) return null
+
+				val out = ByteArray(8 + expectedBytes)
+				out[0] = (width and 0xFF).toByte()
+				out[1] = ((width ushr 8) and 0xFF).toByte()
+				out[2] = ((width ushr 16) and 0xFF).toByte()
+				out[3] = ((width ushr 24) and 0xFF).toByte()
+				out[4] = (height and 0xFF).toByte()
+				out[5] = ((height ushr 8) and 0xFF).toByte()
+				out[6] = ((height ushr 16) and 0xFF).toByte()
+				out[7] = ((height ushr 24) and 0xFF).toByte()
+
+				val pixelBuffer = ByteBuffer.wrap(out, 8, expectedBytes)
+				bmp.copyPixelsToBuffer(pixelBuffer)
+				out
+			} finally {
+				workingBitmap?.let {
+					if (!it.isRecycled) it.recycle()
+				}
+			}
+		}.onFailure {
+			Log.e(TAG, "Subsampled image decode failed (inSampleSize=$safeSample).", it)
+		}.getOrNull()
 	}
 
 	@JvmStatic
