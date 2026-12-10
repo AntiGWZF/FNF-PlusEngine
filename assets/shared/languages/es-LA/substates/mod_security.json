@@ -46,7 +46,7 @@
     "windows_desktop_control": "responsable: hideDesktopIcons/hideTaskBar/moveDesktopElements; puede ocultar/mover la interfaz de usuario del escritorio o cambiar la transparencia",
     "windows_wallpaper_control": "responsable: changeWindowsWallpaper/setDesktopWallpaper; puede cambiar o restaurar el fondo de pantalla de Windows",
     "windows_shellwindow_control": "responsable: captureScreenshot/showNotification/setWindowOpacity; puede capturar la pantalla, notificar a Windows o alterar las imágenes de la ventana",
-    "windowsapi": "responsable: slushithings.windows.WindowsAPI; puede acceder a los ayudantes nativos de Plus Engine Windows",
+    "windowsapi": "responsable: slushithings.windows.WindowsAPI; puede acceder a los ayudantes nativos de Requiem Engine Windows",
     "windowscpp": "responsable: slushithings.windows.WindowsCPP; puede llamar a funciones nativas de Windows de bajo nivel",
     "import_windows_native_apis": "responsable: import slushithings.windows.*; puede desbloquear el acceso al asistente de Windows/GDI desde HScript"
   }

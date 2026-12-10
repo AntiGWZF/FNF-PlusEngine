@@ -468,7 +468,7 @@
   },
   "use_psych_freeplay": {
     "name": "Usar o Psych Freeplay",
-    "description": "Se selecionado, usa o estado Psych Engine Freeplay clássico em vez do PlusEngine Freeplay."
+    "description": "Se selecionado, usa o estado Psych Engine Freeplay clássico em vez do Requiem Engine Freeplay."
   },
   "use_psych_score_text": {
     "name": "Usar pontuação do Psych",

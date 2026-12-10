@@ -38,7 +38,7 @@ class CoolUtil
 	public static function checkForUpdates(url:String = null):String
 	{
 		if (url == null || url.length == 0)
-			url = "https://raw.githubusercontent.com/Psych-Plus-Team/FNF-PlusEngine/refs/heads/main/gitVersion.txt";
+			url = "https://raw.githubusercontent.com/AntiGWZF/Requiem-Engine/main/gitVersion.txt";
 
 		var currentVersion:String = states.MainMenuState.plusEngineVersion.trim();
 		hasUpdate = false;
@@ -70,6 +70,11 @@ class CoolUtil
 			{
 				loaded = true;
 				var remoteVersion:String = data.split('\n')[0].trim();
+				if (remoteVersion.length == 0)
+				{
+					hasUpdate = false;
+					return;
+				}
 				trace('version online: $remoteVersion, your version: $currentVersion');
 
 				var cmp:Int = compareVersions(currentVersion, remoteVersion);

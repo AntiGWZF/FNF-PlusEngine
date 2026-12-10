@@ -46,7 +46,7 @@
     "windows_desktop_control": "bertanggung jawab: hideDesktopIcons / hideTaskBar / moveDesktopElements ; dapat menyembunyikan/memindahkan UI desktop atau mengubah transparansi",
     "windows_wallpaper_control": "bertanggung jawab: changeWindowsWallpaper / setDesktopWallpaper ; dapat mengubah atau memulihkan wallpaper Windows",
     "windows_shellwindow_control": "bertanggung jawab: captureScreenshot / showNotification / setWindowOpacity ; dapat menangkap layar, memberi tahu Windows, atau mengubah visual jendela",
-    "windowsapi": "bertanggung jawab: slushthings.windows.WindowsAPI; dapat menjangkau pembantu asli Plus Engine Windows",
+    "windowsapi": "bertanggung jawab: slushthings.windows.WindowsAPI; dapat menjangkau pembantu asli Requiem Engine Windows",
     "windowscpp": "bertanggung jawab: slushthings.windows.WindowsCPP; dapat memanggil fungsi asli Windows tingkat rendah",
     "import_windows_native_apis": "bertanggung jawab: import slushthings.windows.*; dapat membuka kunci akses pembantu Windows / GDI dari HScript"
   }

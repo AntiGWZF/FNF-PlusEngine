@@ -9,7 +9,7 @@
     "game_over": "경기가 끝났어 {1}"
   },
   "hud": {
-    "version": "{1} ({2}) - Plus Engine v{3}",
+    "version": "{1} ({2}) - Requiem Engine v{3}",
     "botplay_mode": "BOTPLAY 모드",
     "botplay": "배틀그라운드",
     "botplay_cpu": "배틀그라운드 CPU: {1}",

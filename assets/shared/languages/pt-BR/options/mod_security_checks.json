@@ -27,7 +27,7 @@
   "sysfilesystem": "Haxe\nPode ser usado para listar,\ninspecionar, criar ou excluir arquivos e diretórios.",
   "cpplibload": "Haxe\nExplorado para carregar arbitrário\nbibliotecas C++ nativas em tempo de execução.",
   "openfllibapplication": "Haxe\nPode ser utilizado para aceder e\nmanipular o subjacente\nObjeto de aplicação OpenFL.",
-  "windowsapi": "Haxe\nAcesso direto ao Plus Engine\nEmbrulho nativo das janelas.",
+  "windowsapi": "Haxe\nAcesso direto ao Requiem Engine\nEmbrulho nativo das janelas.",
   "windowscpp": "Haxe\nAcesso direto ao baixo nível\nChamadas nativas das janelas.",
   "windows_gdi_internals": "Haxe\nAcesso direto ao efeito GDI\nregistro de thread ou efeito.",
   "typeresolveclass": "Haxe\nPode ser usado para olhar para cima e\nobter referências arbitrárias\naulas em tempo de execução.",

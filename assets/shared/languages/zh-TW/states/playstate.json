@@ -9,7 +9,7 @@
     "game_over": "這場遊戲已結束. {1}"
   },
   "hud": {
-    "version": "{1} ({2}) - Plus Engine 沒有任何問題{3}",
+    "version": "{1} ({2}) - Requiem Engine v{3}",
     "botplay_mode": "排放模式",
     "botplay": "自動遊玩",
     "botplay_cpu": "自動遊玩 CPU：{1}",

@@ -46,7 +46,7 @@
     "windows_desktop_control": "responsible: hideDesktopIcons/hideTaskBar/moveDesktopElements; can hide/move desktop UI or change transparency",
     "windows_wallpaper_control": "responsible: changeWindowsWallpaper/setDesktopWallpaper; can change or restore the Windows wallpaper",
     "windows_shellwindow_control": "responsible: captureScreenshot/showNotification/setWindowOpacity; can capture screen, notify Windows, or alter window visuals",
-    "windowsapi": "responsible: slushithings.windows.WindowsAPI; can reach Plus Engine Windows native helpers",
+    "windowsapi": "responsible: slushithings.windows.WindowsAPI; can reach Requiem Engine Windows native helpers",
     "windowscpp": "responsible: slushithings.windows.WindowsCPP; can call low-level Windows native functions",
     "import_windows_native_apis": "responsible: import slushithings.windows.*; can unlock Windows/GDI helper access from HScript"
   }

@@ -29,7 +29,7 @@
     "first_source_line": "检查调用栈中引擎循环之前的第一行源码，通常能找到问题所在。",
     "rebuild_assets": "如果仅在编辑脚本/类之后发生这种情况,请重建并确保出口的资产没有过时.",
     "native_crash": "这是原生代码或严重错误导致的崩溃，应用无法正常恢复。",
-    "close_running_build": "如果这在构建测试中出现,关闭所有运行 PlusEngine在重建之前.",
+    "close_running_build": "如果这在构建测试中出现,关闭所有运行 RequiemEngine在重建之前.",
     "disable_mod_scripts": "如果启用了模组，请尝试禁用脚本后重试，以区分引擎问题和模组问题。"
   },
   "null_messages": {

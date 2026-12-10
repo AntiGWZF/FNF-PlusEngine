@@ -468,7 +468,7 @@
   },
   "use_psych_freeplay": {
     "name": "PsychのFreeplayを使用",
-    "description": "チェックされた場合,クラシックを使用します Psych Engine Freeplay 州ではなく PlusEngine Freeplay."
+    "description": "チェックされた場合,クラシックを使用します Psych Engine Freeplay 州ではなく Requiem Engine Freeplay."
   },
   "use_psych_score_text": {
     "name": "Psychのスコア表示を使用",

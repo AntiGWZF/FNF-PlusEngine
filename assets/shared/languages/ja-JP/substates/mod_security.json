@@ -46,7 +46,7 @@
     "windows_desktop_control": "責任者: hideDesktopIcons/hideTaskBar/moveDesktopElements;デスクトップUIを隠したり移動したり,透明性を変更したりできます",
     "windows_wallpaper_control": "責任者: changeWindowsWallpaper/setDesktopWallpaper変更または復元することができます. Windows 壁紙",
     "windows_shellwindow_control": "責任者: captureScreenshot/showNotification/setWindowOpacity画面をキャプチャできる,通知できる Windows,または窓の画像を変更する",
-    "windowsapi": "責任者: スルシッティングス.ウィンドウズWindowsAPI届くことができる Plus Engine Windows 原住民の助手",
+    "windowsapi": "責任者: スルシッティングス.ウィンドウズWindowsAPI届くことができる Requiem Engine Windows 原住民の助手",
     "windowscpp": "責任者: スルシッティングス.ウィンドウズWindowsCPP低レベルの電話ができます Windows ネイティブ機能",
     "import_windows_native_apis": "責任者: 輸入 slushithings.windows*; 解鎖できる Windows/GDIヘルパーアクセス HScript"
   }

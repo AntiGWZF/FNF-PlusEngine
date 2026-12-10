@@ -27,7 +27,7 @@
   "sysfilesystem": "ハックス\nリストに用いられる\nファイルやディレクトリをチェック,作成,または削除する.",
   "cpplibload": "ハックス\n任意の負荷に利用可能\n実行時にC++の本来のライブラリ.",
   "openfllibapplication": "ハックス\nアクセスおよび\n基礎を操作する\nOpenFL 適用対象.",
-  "windowsapi": "ハックス\n直接アクセス Plus Engine\" ほら\"\nWindows 産物包装",
+  "windowsapi": "ハックス\n直接アクセス Requiem Engine\" ほら\"\nWindows 産物包装",
   "windowscpp": "ハックス\n低レベルへの直接アクセス\nWindows 地元からの電話です",
   "windows_gdi_internals": "ハックス\nGDI効果への直接アクセス\n糸または効果登録",
   "typeresolveclass": "ハックス\n向上し,\n任意の参照を取得する\n授業の時間",

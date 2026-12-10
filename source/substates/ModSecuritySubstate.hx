@@ -87,7 +87,7 @@ class ModSecuritySubstate extends MusicBeatSubstate {
 		"Windows desktop control" => "responsible: hideDesktopIcons/hideTaskBar/moveDesktopElements; can hide/move desktop UI or change transparency",
 		"Windows wallpaper control" => "responsible: changeWindowsWallpaper/setDesktopWallpaper; can change or restore the Windows wallpaper",
 		"Windows shell/window control" => "responsible: captureScreenshot/showNotification/setWindowOpacity; can capture screen, notify Windows, or alter window visuals",
-		"WindowsAPI" => "responsible: slushithings.windows.WindowsAPI; can reach Plus Engine Windows native helpers",
+		"WindowsAPI" => "responsible: slushithings.windows.WindowsAPI; can reach Requiem Engine Windows native helpers",
 		"WindowsCPP" => "responsible: slushithings.windows.WindowsCPP; can call low-level Windows native functions",
 		"import Windows native APIs" => "responsible: import slushithings.windows.*; can unlock Windows/GDI helper access from HScript",
 	];

@@ -491,7 +491,7 @@ class FPSCounter extends Sprite
 		#if sys
 		var loaded:Bool = false;
 		// Intentar obtener información desde la API de GitHub
-		var http = new Http('https://api.github.com/repos/AntiGWZF/FNF-PlusEngine/commits?per_page=1');
+		var http = new Http('https://api.github.com/repos/AntiGWZF/Requiem-Engine/commits?per_page=1');
 		http.addHeader('User-Agent', 'RequiemEngine');
 
 		http.onData = function(data:String)

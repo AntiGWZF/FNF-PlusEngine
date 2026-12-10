@@ -29,7 +29,7 @@
     "first_source_line": "Verifique a primeira linha de origem na pilha antes do loop do motor; que é geralmente o culpado útil.",
     "rebuild_assets": "Se isso só acontecer após editar scripts/classes, reconstrua e certifique-se de que os ativos exportados não estejam obsoletos.",
     "native_crash": "Este é um caminho de falha nativo/crítico, de modo que o aplicativo não pôde recuperar de forma limpa.",
-    "close_running_build": "Se isso aparecer durante o teste de compilação, feche cada PlusEngine em execução. exe antes de reconstruir.",
+    "close_running_build": "Se isso aparecer durante o teste de compilação, feche cada RequiemEngine em execução. exe antes de reconstruir.",
     "disable_mod_scripts": "Se mods estiverem habilitados, tente novamente com scripts desativados para separar falhas de motor de falhas de lado mod."
   },
   "null_messages": {

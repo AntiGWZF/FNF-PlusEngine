@@ -468,7 +468,7 @@
   },
   "use_psych_freeplay": {
     "name": "使用 Psych 自由模式",
-    "description": "如果檢查,使用經典 Psych Engine Freeplay 國家而不是國家 PlusEngine Freeplay."
+    "description": "如果檢查,使用經典 Psych Engine Freeplay 國家而不是國家 Requiem Engine Freeplay."
   },
   "use_psych_score_text": {
     "name": "使用 Psych 分數格式",

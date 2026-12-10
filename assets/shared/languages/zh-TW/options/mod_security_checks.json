@@ -27,7 +27,7 @@
   "sysfilesystem": "Haxe\n可以列出、檢查、建立\n或刪除檔案與目錄。",
   "cpplibload": "Haxe\n可以在執行時載入\n任意原生 C++ 庫。",
   "openfllibapplication": "Haxe\n可以訪問並操縱\n底層的 OpenFL 應用物件。",
-  "windowsapi": "Haxe\n直接訪問 Plus Engine 的\nWindows 原生介面封裝。",
+  "windowsapi": "Haxe\n直接訪問 Requiem Engine 的\nWindows 原生介面封裝。",
   "windowscpp": "Haxe\n直接呼叫底層的\nWindows 原生函式。",
   "windows_gdi_internals": "Haxe\n直接訪問 GDI 效果的\n執行緒或效果登錄檔。",
   "typeresolveclass": "Haxe\n可以在執行時查詢\n任意類並取得其引用。",

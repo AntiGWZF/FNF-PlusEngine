@@ -1,3 +1,30 @@
+# Requiem Engine
+
+**Requiem Engine** es un motor personalizado de *Friday Night Funkin'* enfocado en **Android** (optimizado para alto rendimiento, soporte de mods pesados con Lua/HScript/modcharts, controles táctiles con hueco central, modo gama baja automático y reducción inteligente de texturas gigantes).
+
+Basado en **[FNF-PlusEngine](https://github.com/LeninAsto/FNF-PlusEngine)** y **[Psych Engine](https://github.com/ShadowMario/FNF-PsychEngine)** (licencia Apache 2.0, ver [LICENSE](LICENSE)).
+
+## Descargas (Android)
+
+Descarga el APK correspondiente desde [Releases](https://github.com/AntiGWZF/Requiem-Engine/releases):
+
+- **`RequiemEngine-arm64.apk`**: para la mayoría de los celulares Android actuales (64 bits).
+- **`RequiemEngine-armv7-gama-baja.apk`**: para celulares antiguos o de gama baja (32 bits).
+
+## Dónde poner los mods en Android
+
+Coloca las carpetas de tus mods dentro de:
+
+```text
+/storage/emulated/0/RequiemEngine/mods/
+```
+
+(Es decir, en la carpeta **`RequiemEngine/mods/`** del almacenamiento interno de tu teléfono.)
+
+---
+
+## Proyecto base (FNF-PlusEngine)
+
 ![Logo Off](docs/readmes/img/PlusEngineLogo.png)
 
 <div align="center">

@@ -46,7 +46,7 @@
     "windows_desktop_control": "負責人: hideDesktopIcons/hideTaskBar/moveDesktopElements;可以隱藏/移動桌面UI或改變透明度",
     "windows_wallpaper_control": "負責人: changeWindowsWallpaper/setDesktopWallpaper;可以更改或恢復 Windows 桌布",
     "windows_shellwindow_control": "負責人: captureScreenshot/showNotification/setWindowOpacity能捕捉螢幕,通知 Windows或改變視窗的視覺",
-    "windowsapi": "負責人: 滑鼠.窗戶.WindowsAPI能達到 Plus Engine Windows 原住民的助手",
+    "windowsapi": "負責人: 滑鼠.窗戶.WindowsAPI能達到 Requiem Engine Windows 原住民的助手",
     "windowscpp": "負責人: 滑鼠.窗戶.WindowsCPP能打低階電話; Windows 原始功能",
     "import_windows_native_apis": "負責:進口 slushithings.windows.*; 可解鎖 Windows/GDI助手從 HScript"
   }

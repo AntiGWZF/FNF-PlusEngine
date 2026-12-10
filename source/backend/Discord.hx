@@ -11,6 +11,7 @@ import flixel.util.FlxStringUtil;
 class DiscordClient
 {
 	public static var isInitialized:Bool = false;
+	// pon aquí el ID de tu app de Discord
 	private inline static final _defaultID:String = "1449954550134870079";
 	public static var clientID(default, set):String = _defaultID;
 	private static var presence:DiscordPresence = new DiscordPresence();
@@ -117,7 +118,7 @@ class DiscordClient
 		presence.details = details;
 		presence.smallImageKey = smallImageKey;
 		presence.largeImageKey = largeImageKey;
-		presence.largeImageText = "Plus Engine v" + states.MainMenuState.plusEngineVersion;
+		presence.largeImageText = "Requiem Engine v" + states.MainMenuState.plusEngineVersion;
 		// Obtained times are in milliseconds so they are divided so Discord can use it
 		presence.startTimestamp = Std.int(startTimestamp / 1000);
 		presence.endTimestamp = Std.int(endTimestamp / 1000);

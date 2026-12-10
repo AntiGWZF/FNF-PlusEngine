@@ -107,7 +107,7 @@ class OutdatedSubState extends MusicBeatSubstate
 	function loadChangelogBlocking():Void
 	{
 		var loaded:Bool = false;
-		var http = new Http("https://raw.githubusercontent.com/Psych-Plus-Team/FNF-PlusEngine/refs/heads/main/gitVersion.txt");
+		var http = new Http("https://raw.githubusercontent.com/AntiGWZF/Requiem-Engine/main/gitVersion.txt");
 
 		http.onData = function(data:String)
 		{
@@ -164,7 +164,7 @@ class OutdatedSubState extends MusicBeatSubstate
 			if (controls.ACCEPT)
 			{
 				leftState = true;
-				CoolUtil.browserLoad("https://github.com/LeninAsto/FNF-PlusEngine/releases");
+				CoolUtil.browserLoad("https://github.com/AntiGWZF/Requiem-Engine/releases");
 			}
 			else if (controls.BACK)
 			{

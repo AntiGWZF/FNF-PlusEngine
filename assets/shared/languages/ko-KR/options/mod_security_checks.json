@@ -27,7 +27,7 @@
   "sysfilesystem": "하크스\n목록에 사용할 수 있습니다.\n파일 및 디렉토리를 검사하거나 생성하거나 삭제합니다.",
   "cpplibload": "하크스\n임의 로딩에 이용가능\nC++ 라이브러리가 실행시간에",
   "openfllibapplication": "하크스\n접근 및\n근본적인 요소를 조작하는 것\nOpenFL 적용 대상",
-  "windowsapi": "하크스\n직접 접근 Plus Engine's\nWindows 원산지 포장재",
+  "windowsapi": "하크스\n직접 접근 Requiem Engine's\nWindows 원산지 포장재",
   "windowscpp": "하크스\n낮은 수준에 직접 접근\nWindows 네이티브 통화",
   "windows_gdi_internals": "하크스\nGDI 효과에 직접 접근\n스레드 또는 효과 레지스트리",
   "typeresolveclass": "하크스\n위를 볼 수 있고\n임의의 참조를 얻을 수 있습니다\n수업시간에",

@@ -27,7 +27,7 @@
   "sysfilesystem": "Hax\nSe puede utilizar para enumerar,\ninspeccionar, crear o eliminar archivos y directorios.",
   "cpplibload": "Hax\nExplotable para cargar arbitrariamente\nBibliotecas nativas de C++ en tiempo de ejecución.",
   "openfllibapplication": "Hax\nPuede usarse para acceder y\nmanipular lo subyacente\nObjeto de aplicación OpenFL.",
-  "windowsapi": "Hax\nAcceso directo a Plus Engine's\nEnvoltorio nativo de Windows.",
+  "windowsapi": "Hax\nAcceso directo a Requiem Engine's\nEnvoltorio nativo de Windows.",
   "windowscpp": "Hax\nAcceso directo a bajo nivel.\nLlamadas nativas de Windows.",
   "windows_gdi_internals": "Hax\nAcceso directo al efecto GDI\nregistro de hilo o efecto.",
   "typeresolveclass": "Hax\nSe puede utilizar para mirar hacia arriba y\nobtener referencias a arbitrarias\nclases en tiempo de ejecución.",

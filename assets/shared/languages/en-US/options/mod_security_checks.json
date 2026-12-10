@@ -27,7 +27,7 @@
   "sysfilesystem": "Haxe\nCan be used to list,\ninspect, create, or delete files and directories.",
   "cpplibload": "Haxe\nExploitable to load arbitrary\nnative C++ libraries at runtime.",
   "openfllibapplication": "Haxe\nMay be used to access and\nmanipulate the underlying\nOpenFL application object.",
-  "windowsapi": "Haxe\nDirect access to Plus Engine's\nWindows native wrapper.",
+  "windowsapi": "Haxe\nDirect access to Requiem Engine's\nWindows native wrapper.",
   "windowscpp": "Haxe\nDirect access to low-level\nWindows native calls.",
   "windows_gdi_internals": "Haxe\nDirect access to the GDI effect\nthread or effect registry.",
   "typeresolveclass": "Haxe\nCan be used to look up and\nobtain references to arbitrary\nclasses at runtime.",

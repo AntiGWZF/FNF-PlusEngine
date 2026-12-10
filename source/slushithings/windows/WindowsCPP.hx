@@ -74,7 +74,7 @@ package slushithings.windows;
 #pragma comment(lib, "windowscodecs.lib")
 
 // This is so that all window-related functions ALWAYS apply to the engine window.
-static std::string globalWindowTitle = "Friday Night Funkin\': Plus Engine";
+static std::string globalWindowTitle = "Friday Night Funkin\': Requiem Engine";
 
 // Get the active window handle
 static HWND GET_WINDOW() {

@@ -23,7 +23,7 @@ class CrashHandler
 	private static final MAX_RECENT_TRACE_LINES:Int = 100;
 	private static var recentTraceLines:Array<String> = [];
 	// Help link/repository to display in the event of a crash
-	public static final HELP_LINK:String = "https://github.com/AntiGWZF/FNF-PlusEngine";
+	public static final HELP_LINK:String = "https://github.com/AntiGWZF/Requiem-Engine/issues";
 
 	// Fun error messages for null references
 	static final NULL_ERROR_MESSAGES:Array<String> = [
@@ -189,7 +189,7 @@ class CrashHandler
 		var errorLog = formatCrashText(phrase('kinds.critical_hardcoded', 'Critical Hardcoded Error'), crashMessage,
 			haxe.CallStack.toString(haxe.CallStack.exceptionStack(true)), [
 			phrase('tips.native_crash', 'This is a native/critical crash path, so the app could not recover cleanly.'),
-			phrase('tips.close_running_build', 'If this appeared during build testing, close every running PlusEngine.exe before rebuilding.'),
+			phrase('tips.close_running_build', 'If this appeared during build testing, close every running RequiemEngine.exe before rebuilding.'),
 			phrase('tips.disable_mod_scripts', 'If mods are enabled, retry with scripts disabled to separate engine crashes from mod-side crashes.')
 		]);
 

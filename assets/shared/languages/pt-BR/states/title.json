@@ -4,7 +4,7 @@
   "intro": {
     "psych_engine_by": "Motor Psych por",
     "psych_continued_by": "Psiquiatria Continuada por",
-    "plus_engine_by": "Além do motor por",
+    "plus_engine_by": "Requiem Engine por",
     "not_associated": "Não associado",
     "with": "com",
     "newgrounds": "newgrounds",
@@ -12,6 +12,6 @@
     "night": "Noite",
     "funkin": "Funkin",
     "fallback_first": "Psych Engine",
-    "fallback_second": "Plus Engine"
+    "fallback_second": "Requiem Engine"
   }
 }

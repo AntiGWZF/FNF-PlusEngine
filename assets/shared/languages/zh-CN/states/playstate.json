@@ -9,7 +9,7 @@
     "game_over": "游戏结束. {1}"
   },
   "hud": {
-    "version": "{1} ({2}) - Plus Engine 其他{3}",
+    "version": "{1} ({2}) - Requiem Engine v{3}",
     "botplay_mode": "瓶装模式",
     "botplay": "自动游玩",
     "botplay_cpu": "自动游玩 CPU：{1}",

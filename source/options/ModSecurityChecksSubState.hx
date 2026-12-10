@@ -44,7 +44,7 @@ class ModSecurityChecksSubState extends BaseOptionsMenu {
 		"sys.FileSystem" => "Haxe\nCan be used to list,\ninspect, create, or delete files and directories.",
 		"cpp.Lib.load" => "Haxe\nExploitable to load arbitrary\nnative C++ libraries at runtime.",
 		"openfl.Lib.application" => "Haxe\nMay be used to access and\nmanipulate the underlying\nOpenFL application object.",
-		"WindowsAPI" => "Haxe\nDirect access to Plus Engine's\nWindows native wrapper.",
+		"WindowsAPI" => "Haxe\nDirect access to Requiem Engine's\nWindows native wrapper.",
 		"WindowsCPP" => "Haxe\nDirect access to low-level\nWindows native calls.",
 		"Windows GDI internals" => "Haxe\nDirect access to the GDI effect\nthread or effect registry.",
 		"Type.resolveClass" => "Haxe\nCan be used to look up and\nobtain references to arbitrary\nclasses at runtime.",

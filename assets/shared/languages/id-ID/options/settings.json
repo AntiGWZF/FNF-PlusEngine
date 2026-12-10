@@ -468,7 +468,7 @@
   },
   "use_psych_freeplay": {
     "name": "Gunakan Freeplay Psych",
-    "description": "Jika dicentang, gunakan status Psych Engine Freeplay klasik, bukan PlusEngine Freeplay ."
+    "description": "Jika dicentang, gunakan status Psych Engine Freeplay klasik, bukan Requiem Engine Freeplay ."
   },
   "use_psych_score_text": {
     "name": "Gunakan Teks Skor Psych",

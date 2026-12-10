@@ -9,7 +9,7 @@
     "game_over": "ゲーム終了 - {1}"
   },
   "hud": {
-    "version": "{1} ({2}) - Plus Engine V{3}",
+    "version": "{1} ({2}) - Requiem Engine v{3}",
     "botplay_mode": "BOTPLAY モード",
     "botplay": "ボトルプレイ",
     "botplay_cpu": "ボトルプレイ CPU: {1}",

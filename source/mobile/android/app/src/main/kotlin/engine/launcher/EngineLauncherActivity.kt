@@ -451,7 +451,7 @@ class EngineLauncherActivity : ComponentActivity() {
 		updateState = updateState.copy(status = getString(R.string.plus_launcher_checking), checking = true)
 		thread(name = "RequiemUpdateCheck") {
 			val result = runCatching {
-				val remoteVersion = readText("https://raw.githubusercontent.com/AntiGWZF/FNF-PlusEngine/refs/heads/main/gitVersion.txt")
+				val remoteVersion = readText("https://raw.githubusercontent.com/AntiGWZF/Requiem-Engine/main/gitVersion.txt")
 					.lineSequence()
 					.firstOrNull()
 					.orEmpty()
@@ -479,7 +479,7 @@ class EngineLauncherActivity : ComponentActivity() {
 	}
 
 	private fun findLatestApkUrl(): String? {
-		val json = JSONObject(readText("https://api.github.com/repos/AntiGWZF/FNF-PlusEngine/releases/latest"))
+		val json = JSONObject(readText("https://api.github.com/repos/AntiGWZF/Requiem-Engine/releases/latest"))
 		val assets = json.optJSONArray("assets") ?: return null
 		for (i in 0 until assets.length()) {
 			val asset = assets.optJSONObject(i) ?: continue
@@ -578,7 +578,7 @@ class EngineLauncherActivity : ComponentActivity() {
 
 	private fun openGithub() {
 		runCatching {
-			startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/AntiGWZF/FNF-PlusEngine")))
+			startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/AntiGWZF/Requiem-Engine")))
 		}
 	}
 

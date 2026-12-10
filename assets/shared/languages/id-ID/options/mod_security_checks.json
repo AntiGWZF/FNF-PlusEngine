@@ -27,7 +27,7 @@
   "sysfilesystem": "Hax\nDapat digunakan untuk membuat daftar,\nmemeriksa, membuat, atau menghapus file dan direktori.",
   "cpplibload": "Hax\nDapat dieksploitasi untuk memuat secara sewenang-wenang\nperpustakaan C++ asli saat runtime.",
   "openfllibapplication": "Hax\nDapat digunakan untuk mengakses dan\nmemanipulasi yang mendasarinya\nObjek aplikasi OpenFL.",
-  "windowsapi": "Hax\nAkses langsung ke Plus Engine\nPembungkus asli Windows.",
+  "windowsapi": "Hax\nAkses langsung ke Requiem Engine\nPembungkus asli Windows.",
   "windowscpp": "Hax\nAkses langsung ke tingkat rendah\nPanggilan asli Windows.",
   "windows_gdi_internals": "Hax\nAkses langsung ke efek GDI\nregistri utas atau efek.",
   "typeresolveclass": "Hax\nDapat digunakan untuk mencari dan\nmendapatkan referensi secara sewenang-wenang\nkelas saat runtime.",

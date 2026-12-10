@@ -46,7 +46,7 @@
     "windows_desktop_control": "负责: hideDesktopIcons/hideTaskBar/moveDesktopElements;可以隐藏/移动桌面UI或改变透明度",
     "windows_wallpaper_control": "负责: changeWindowsWallpaper/setDesktopWallpaper;可以更改或恢复 Windows 壁纸",
     "windows_shellwindow_control": "负责: captureScreenshot/showNotification/setWindowOpacity;可以捕捉屏幕,通知 Windows,或改变窗口视图",
-    "windowsapi": "负责人:Slushithings.windows.WindowsAPI能达到 Plus Engine Windows 原住民助手",
+    "windowsapi": "负责人:Slushithings.windows.WindowsAPI能达到 Requiem Engine Windows 原住民助手",
     "windowscpp": "负责人:Slushithings.windows.WindowsCPP;可以调低级别 Windows 原产函数",
     "import_windows_native_apis": "负责:进口 slushithings.windows.*;可以解锁 Windows/GDI助手从 HScript"
   }

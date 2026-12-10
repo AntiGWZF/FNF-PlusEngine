@@ -472,7 +472,7 @@
   },
   "use_psych_freeplay": {
     "name": "Use Psych Freeplay",
-    "description": "If checked, uses the classic Psych Engine Freeplay state instead of the PlusEngine Freeplay."
+    "description": "If checked, uses the classic Psych Engine Freeplay state instead of the Requiem Engine Freeplay."
   },
   "use_psych_score_text": {
     "name": "Use Psych Score Text",

@@ -92,7 +92,7 @@ class ModchartTimeline
 	public function toLua():String
 	{
 		sort();
-		var lines = ['-- Plus Engine Modchart Editor. Timing is in beats.'];
+		var lines = ['-- Requiem Engine Modchart Editor. Timing is in beats.'];
 		for (phase in ['create', 'start'])
 		{
 			var calls = [];

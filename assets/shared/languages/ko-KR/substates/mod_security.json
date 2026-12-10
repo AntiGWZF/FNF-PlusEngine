@@ -46,7 +46,7 @@
     "windows_desktop_control": "책임자: hideDesktopIcons/hideTaskBar/moveDesktopElements; 데스크톱 UI를 숨기거나 이동하거나 투명성을 변경할 수 있습니다",
     "windows_wallpaper_control": "책임자: changeWindowsWallpaper/setDesktopWallpaper; 변경 또는 복원 할 수 있습니다 Windows 벽화",
     "windows_shellwindow_control": "책임자: captureScreenshot/showNotification/setWindowOpacity; 화면을 캡처하고, 알릴 수 있습니다. Windows, 또는 창의 시각을 변경",
-    "windowsapi": "책임자: slushithings.windowsWindowsAPI; 도달할 수 있습니다 Plus Engine Windows 원주민 지원자",
+    "windowsapi": "책임자: slushithings.windowsWindowsAPI; 도달할 수 있습니다 Requiem Engine Windows 원주민 지원자",
     "windowscpp": "책임자: slushithings.windowsWindowsCPP; 낮은 수준의 호출을 할 수 있습니다 Windows 네이티브 함수",
     "import_windows_native_apis": "책임자: 수입 slushithings.windows.*; 잠금을 해제할 수 있습니다 Windows/GDI 도움말 접근 HScript"
   }

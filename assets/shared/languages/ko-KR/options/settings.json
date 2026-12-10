@@ -468,7 +468,7 @@
   },
   "use_psych_freeplay": {
     "name": "Psych 자유 플레이 사용",
-    "description": "확인되면 클래식 사용 Psych Engine Freeplay 국가 대신 PlusEngine Freeplay."
+    "description": "확인되면 클래식 사용 Psych Engine Freeplay 국가 대신 Requiem Engine Freeplay."
   },
   "use_psych_score_text": {
     "name": "Psych 점수 형식 사용",

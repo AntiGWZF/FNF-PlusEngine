@@ -112,14 +112,14 @@ class Native
 		#if (cpp && windows)
 		untyped __cpp__('
 			([](int slotCount) {
-				std::string message = "Plus Engine is already running.\\n\\nCurrent instance limit: "
+				std::string message = "Requiem Engine is already running.\\n\\nCurrent instance limit: "
 					+ std::to_string(slotCount)
 					+ "\\nYou can change the maximum instance slots from Options > Legacy Settings.";
 
 				MessageBoxA(
 					NULL,
 					message.c_str(),
-					"Plus Engine",
+					"Requiem Engine",
 					MB_OK | MB_ICONEXCLAMATION | MB_SETFOREGROUND
 				);
 			})((int){0})

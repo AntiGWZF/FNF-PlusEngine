@@ -4,7 +4,7 @@
   "intro": {
     "psych_engine_by": "Psych Engine による",
     "psych_continued_by": "Psych 継続する",
-    "plus_engine_by": "Plus Engine による",
+    "plus_engine_by": "Requiem Engine による",
     "not_associated": "関連していない",
     "with": "と",
     "newgrounds": "newgrounds",
@@ -12,6 +12,6 @@
     "night": "Night",
     "funkin": "Funkin",
     "fallback_first": "Psych Engine",
-    "fallback_second": "Plus Engine"
+    "fallback_second": "Requiem Engine"
   }
 }

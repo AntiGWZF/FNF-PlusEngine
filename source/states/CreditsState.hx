@@ -63,6 +63,15 @@ class CreditsState extends MusicBeatState
 
 		var defaultList:Array<Array<String>> = [
 			// Name - Icon name - Description - Link - BG Color
+			['Requiem Engine'],
+			[
+				'AntiGWZF',
+				'',
+				'Creator & Maintainer of Requiem Engine',
+				'https://github.com/AntiGWZF/Requiem-Engine',
+				'9B4DFF'
+			],
+			[''],
 			[Language.getPhrase('states.credits.sections.plus_engine', 'Plus Engine Team')],
 			[
 				'Lenin Asto',

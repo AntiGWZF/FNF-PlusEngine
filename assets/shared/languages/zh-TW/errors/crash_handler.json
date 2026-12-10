@@ -29,7 +29,7 @@
     "first_source_line": "檢查呼叫棧中引擎迴圈之前的第一行原始碼，通常能找到問題所在。",
     "rebuild_assets": "如果這只是在編輯指令碼/班之後發生, 請重建並確保出口的資產不會舊.",
     "native_crash": "這是原生程式碼或嚴重錯誤導致的崩潰，應用無法正常恢復。",
-    "close_running_build": "如果這個情況在施工測試中出現, PlusEngine在重建之前.",
+    "close_running_build": "如果這個情況在施工測試中出現, RequiemEngine在重建之前.",
     "disable_mod_scripts": "如果啟用了模組，請嘗試禁用指令碼後重試，以區分引擎問題和模組問題。"
   },
   "null_messages": {

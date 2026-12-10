@@ -29,7 +29,7 @@
     "first_source_line": "Periksa baris sumber pertama di tumpukan sebelum putaran mesin; itu biasanya merupakan penyebab yang berguna.",
     "rebuild_assets": "Jika ini hanya terjadi setelah mengedit skrip/kelas, bangun kembali dan pastikan aset yang diekspor tidak basi.",
     "native_crash": "Ini adalah jalur kerusakan asli/kritis, sehingga aplikasi tidak dapat pulih dengan baik.",
-    "close_running_build": "Jika ini muncul selama pengujian build, tutup setiap PlusEngine .exe yang berjalan sebelum membangun kembali.",
+    "close_running_build": "Jika ini muncul selama pengujian build, tutup setiap RequiemEngine .exe yang berjalan sebelum membangun kembali.",
     "disable_mod_scripts": "Jika mod diaktifkan, coba lagi dengan skrip dinonaktifkan untuk memisahkan kerusakan mesin dari kerusakan sisi mod."
   },
   "null_messages": {
