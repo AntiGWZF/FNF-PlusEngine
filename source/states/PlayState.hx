@@ -390,6 +390,7 @@ class PlayState extends MusicBeatState
 	#end
 
 	public var luaTouchPad:TouchPad;
+	public var modVirtualKeys:mobile.objects.ModVirtualKeys;
 	var gameplayStateGuard:backend.GameplayStateGuard;
 
 	override public function create()
@@ -881,6 +882,10 @@ class PlayState extends MusicBeatState
 		// Keep it HScript-only; Lua has never had this engine lifecycle callback.
 		callOnHScript('onLoad');
 		callOnScripts('onCreatePost');
+
+		modVirtualKeys = mobile.objects.ModVirtualKeys.tryCreateForPlayState(this);
+		if (modVirtualKeys != null)
+			add(modVirtualKeys);
 		#if MODCHART_ALLOWED
 		if (Manager.instance != null && ClientPrefs.data.modchartDebug)
 			mcDebug(0);
@@ -3192,6 +3197,8 @@ class PlayState extends MusicBeatState
 
 	function openPauseMenu()
 	{
+		if (modVirtualKeys != null)
+			modVirtualKeys.releaseAllKeys();
 		FlxG.camera.followLerp = 0;
 		persistentUpdate = false;
 		persistentDraw = true;
@@ -3869,6 +3876,11 @@ class PlayState extends MusicBeatState
 
 	public function endSong()
 	{
+		if (modVirtualKeys != null)
+		{
+			modVirtualKeys.releaseAllKeys();
+			modVirtualKeys.visible = false;
+		}
 		mobileControls.instance.visible = #if !android touchPad.visible = #end false;
 		//Should kill you if you tried to cheat
 		if(!startingSong)

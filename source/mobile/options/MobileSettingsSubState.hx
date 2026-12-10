@@ -33,6 +33,11 @@ class MobileSettingsSubState extends BaseOptionsMenu
 			'extraButtons', STRING, exControlTypes);
 		addOption(option);
 
+		option = new Option('Botones automáticos para mods',
+			'Crea botones táctiles automáticamente para las teclas extra que usan los scripts de mods.',
+			'autoModButtons', BOOL);
+		addOption(option);
+
 		option = new Option('Mobile Controls Opacity',
 			'Selects the opacity for the mobile buttons (careful not to put it at 0 and lose track of your buttons).', 'controlsAlpha', PERCENT);
 		option.scrollSpeed = 1;

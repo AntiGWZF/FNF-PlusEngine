@@ -20,6 +20,7 @@ import mobile.backend.PsychJNI;
 	public var showMobileDebugButtons:Bool = false; // show the trace/mod-state buttons on mobile
 	public var mobileScrollSensitivity:Float = 1.0; // Touch menu swipe response multiplier
 	public var mobileReceptorAlign:Bool = false; // Align receptors with hitbox lanes (mobile only, may break scripts)
+	public var autoModButtons:Bool = true; // Auto-create virtual buttons for extra keyboard keys used by mod scripts
 	public var hitboxType:String = "Sonic (Arrows)";
 
 	// Window / platform

@@ -138,6 +138,54 @@ class Hitbox extends MobileInputManager implements IMobileControls
 		instance = this;
 	}
 
+	/**
+	 * En el layout "Sonic (Arrows)", ajusta el botón S (y G si existe) en el hueco central
+	 * para que los botones automáticos de mods queden apilados debajo de S sin solaparse.
+	 */
+	public function reserveCenterGapForModKeys(modKeyCount:Int):{x:Float, y:Float, width:Int, height:Int}
+	{
+		final GAP:Int = 200;
+		final laneW:Int = Std.int((FlxG.width - GAP) / 4);
+		final gapX:Int = laneW * 2;
+		final hasS:Bool = (buttonExtra != null && members.contains(buttonExtra));
+		final hasG:Bool = (buttonExtra2 != null && members.contains(buttonExtra2));
+
+		if (hasS && !hasG)
+		{
+			var sHeight:Int = Std.int(Math.max(140, Math.min(240, FlxG.height / (modKeyCount + 1))));
+			resizeSonicExtraButton(buttonExtra, gapX, 0, GAP, sHeight, 'S');
+			return {x: gapX, y: sHeight, width: GAP, height: FlxG.height - sHeight};
+		}
+		else if (hasS && hasG)
+		{
+			var slotH:Int = Std.int(Math.max(100, FlxG.height / (modKeyCount + 2)));
+			resizeSonicExtraButton(buttonExtra, gapX, 0, GAP, slotH, 'S');
+			resizeSonicExtraButton(buttonExtra2, gapX, FlxG.height - slotH, GAP, slotH, 'G');
+			return {x: gapX, y: slotH, width: GAP, height: FlxG.height - slotH * 2};
+		}
+
+		var topPad:Int = 160;
+		return {x: gapX, y: topPad, width: GAP, height: FlxG.height - topPad};
+	}
+
+	function resizeSonicExtraButton(btn:TouchButton, x:Float, y:Float, width:Int, height:Int, arrowGraphic:String):Void
+	{
+		if (btn == null)
+			return;
+		btn.loadGraphic(createHintGraphic(width, height));
+		btn.setPosition(x, y);
+		btn.updateHitbox();
+		if (btn.label != null)
+		{
+			btn.label.loadGraphic(Paths.image('touchpad/$arrowGraphic', "mobile"));
+			var iconSize:Int = Std.int(Math.min(Math.min(width * 0.42, height * 0.55), 100));
+			btn.label.setGraphicSize(iconSize, iconSize);
+			btn.label.updateHitbox();
+			btn.label.offset.set(0, 0);
+			btn.setPosition(x, y);
+		}
+	}
+
 	private var lastOffsetFir:Float = 0;
 	private var lastOffsetSec:Float = 0;
 	private var usesSafeStripLayout:Bool = false;
@@ -197,9 +245,13 @@ class Hitbox extends MobileInputManager implements IMobileControls
 		}
 	}
 
+	static final SONIC_ARROWS:Array<String> = ['LEFT', 'DOWN', 'UP', 'RIGHT'];
+
 	private function createHint(X:Float, Y:Float, Width:Int, Height:Int, Color:Int = 0xFFFFFF, ?ArrowGraphic:String = null):TouchButton
 	{
 		var isSonicArrows:Bool = (ClientPrefs.data.hitboxType == "Sonic (Arrows)");
+		// En Sonic la barra se ve siempre (tenue) y se ilumina al tocar; en los demás estilos se oculta
+		var idleHintAlpha:Float = isSonicArrows ? ClientPrefs.data.controlsAlpha * 0.45 : 0.00001;
 		var hint = new TouchButton(X, Y);
 		hint.statusAlphas = [];
 		hint.statusIndicatorType = NONE;
@@ -209,7 +261,9 @@ class Hitbox extends MobileInputManager implements IMobileControls
 		hint.labelStatusDiff = (ClientPrefs.data.hitboxType != "Hidden") ? ClientPrefs.data.controlsAlpha : 0.00001;
 		if (isSonicArrows && ArrowGraphic != null)
 		{
-			labelSpr.loadGraphic(Paths.image('touchpad/$ArrowGraphic', "mobile"));
+			// Flechas propias del estilo Sonic en touchpad/sonic/; S y G siguen usando las del touchpad
+			var arrowPath:String = SONIC_ARROWS.contains(ArrowGraphic) ? 'touchpad/sonic/$ArrowGraphic' : 'touchpad/$ArrowGraphic';
+			labelSpr.loadGraphic(Paths.image(arrowPath, "mobile"));
 			var iconSize:Int = Std.int(Math.min(Math.min(Width * 0.42, Height * 0.30), 116));
 			labelSpr.setGraphicSize(iconSize, iconSize);
 			labelSpr.updateHitbox();
@@ -277,7 +331,7 @@ class Hitbox extends MobileInputManager implements IMobileControls
 				if (hintLaneTween != null)
 					hintLaneTween.cancel();
 
-				hintTween = FlxTween.tween(hint, {alpha: 0.00001}, ClientPrefs.data.controlsAlpha / 10, {
+				hintTween = FlxTween.tween(hint, {alpha: idleHintAlpha}, ClientPrefs.data.controlsAlpha / 10, {
 					ease: FlxEase.circInOut,
 					onComplete: (twn:FlxTween) -> hintTween = null
 				});
@@ -296,11 +350,14 @@ class Hitbox extends MobileInputManager implements IMobileControls
 
 		hint.immovable = hint.multiTouch = true;
 		hint.solid = hint.moves = false;
-		hint.alpha = 0.00001;
+		hint.alpha = (ClientPrefs.data.hitboxType != "Hidden") ? idleHintAlpha : 0.00001;
 		hint.label.alpha = (ClientPrefs.data.hitboxType != "Hidden") ? ClientPrefs.data.controlsAlpha : 0.00001;
 		hint.canChangeLabelAlpha = false;
 		hint.label.antialiasing = hint.antialiasing = ClientPrefs.data.antialiasing;
 		hint.color = Color;
+		// En Sonic los íconos van en blanco: teñidos del color del carril se perderían sobre la barra
+		if (isSonicArrows && ArrowGraphic != null)
+			hint.label.color = FlxColor.WHITE;
 		#if FLX_DEBUG
 		hint.ignoreDrawDebug = true;
 		#end
@@ -332,13 +389,20 @@ class Hitbox extends MobileInputManager implements IMobileControls
 		}
 		else if (ClientPrefs.data.hitboxType == "Sonic (Arrows)")
 		{
-			var matrix:Matrix = new Matrix();
-			matrix.createGradientBox(Width, Height, Math.PI / 2, 0, 0);
-			shape.graphics.beginGradientFill(LINEAR, [0xFFFFFF, 0xFFFFFF], [0.08, 0.85], [0, 255], matrix, PAD, RGB, 0);
-			shape.graphics.drawRoundRect(4, 4, Width - 8, Height - 8, 20, 20);
+			// Estilo "barra abajo": carril casi invisible y una barra de color donde va la flecha
+			// (arriba si hitboxPos está activo, igual que la flecha en createHint)
+			var iconSize:Float = Math.min(Math.min(Width * 0.42, Height * 0.30), 116);
+			var barH:Int = Std.int(Math.min(Height, iconSize + 56));
+			var barY:Int = ClientPrefs.data.hitboxPos ? 0 : Height - barH;
+			shape.graphics.beginFill(0xFFFFFF, 0.10);
+			shape.graphics.drawRect(0, 0, Width, Height);
 			shape.graphics.endFill();
-			shape.graphics.lineStyle(6, 0xFFFFFF, 0.95);
-			shape.graphics.drawRoundRect(4, 4, Width - 8, Height - 8, 20, 20);
+			shape.graphics.beginFill(0xFFFFFF, 0.75);
+			shape.graphics.drawRect(2, barY, Width - 4, barH);
+			shape.graphics.endFill();
+			shape.graphics.beginFill(0xFFFFFF, 1);
+			shape.graphics.drawRect(2, ClientPrefs.data.hitboxPos ? barY + barH - 4 : barY, Width - 4, 4);
+			shape.graphics.endFill();
 		}
 		else // if (ClientPrefs.data.hitboxType == 'Gradient')
 		{
