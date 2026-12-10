@@ -291,7 +291,7 @@ class TitleState extends MusicBeatState
 			requiemPrompt.borderSize = 3;
 			add(requiemPrompt);
 
-			var verBadge = new FlxText(0, FlxG.height - 42, FlxG.width, 'REQUIEM ENGINE v1.0   //   PSYCH 1.0.4', 18);
+			var verBadge = new FlxText(0, FlxG.height - 42, FlxG.width, 'REQUIEM ENGINE v' + states.MainMenuState.plusEngineVersion + '   //   PSYCH 1.0.4', 18);
 			verBadge.setFormat(Paths.font('vcr.ttf'), 18, 0xFFC8A8F0, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 			verBadge.borderSize = 1.5;
 			add(verBadge);

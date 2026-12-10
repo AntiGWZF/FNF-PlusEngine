@@ -199,7 +199,7 @@ class MainMenuStatePlus extends MusicBeatState
 
 	function createWatermarks():Void
 	{
-		var plusVer = new FlxText(16, FlxG.height - 66, 0, 'Requiem Engine v1.0', 16);
+		var plusVer = new FlxText(16, FlxG.height - 66, 0, 'Requiem Engine v' + plusEngineVersion, 16);
 		plusVer.setFormat(Paths.font('vcr.ttf'), 16, 0xFFFFE49E, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		plusVer.scrollFactor.set();
 		add(plusVer);

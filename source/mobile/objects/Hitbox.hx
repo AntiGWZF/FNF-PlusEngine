@@ -390,10 +390,11 @@ class Hitbox extends MobileInputManager implements IMobileControls
 		else if (ClientPrefs.data.hitboxType == "Sonic (Arrows)")
 		{
 			// Estilo "barra abajo": carril casi invisible y una barra de color donde va la flecha
-			// (arriba si hitboxPos está activo, igual que la flecha en createHint)
+			// (abajo si hitboxPos está activo, igual que la flecha en createHint: offset.y negativo la baja)
 			var iconSize:Float = Math.min(Math.min(Width * 0.42, Height * 0.30), 116);
 			var barH:Int = Std.int(Math.min(Height, iconSize + 56));
-			var barY:Int = ClientPrefs.data.hitboxPos ? 0 : Height - barH;
+			var barAtBottom:Bool = ClientPrefs.data.hitboxPos;
+			var barY:Int = barAtBottom ? Height - barH : 0;
 			shape.graphics.beginFill(0xFFFFFF, 0.10);
 			shape.graphics.drawRect(0, 0, Width, Height);
 			shape.graphics.endFill();
@@ -401,7 +402,8 @@ class Hitbox extends MobileInputManager implements IMobileControls
 			shape.graphics.drawRect(2, barY, Width - 4, barH);
 			shape.graphics.endFill();
 			shape.graphics.beginFill(0xFFFFFF, 1);
-			shape.graphics.drawRect(2, ClientPrefs.data.hitboxPos ? barY + barH - 4 : barY, Width - 4, 4);
+			// línea blanca en el borde que mira hacia el carril
+			shape.graphics.drawRect(2, barAtBottom ? barY : barY + barH - 4, Width - 4, 4);
 			shape.graphics.endFill();
 		}
 		else // if (ClientPrefs.data.hitboxType == 'Gradient')

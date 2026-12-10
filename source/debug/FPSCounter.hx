@@ -282,7 +282,7 @@ class FPSCounter extends Sprite
 		if (debugLevel >= 4)
 			setBox(index++, 'OpenFL - ' + graphicsLabel
 				+ '\n' + audioLabel
-				+ '\nRequiem Engine v1.0'
+				+ '\nRequiem Engine v' + states.MainMenuState.plusEngineVersion
 				+ '\nPsych v' + MainMenuState.psychEngineVersion, true);
 
 		hideUnusedBoxes(index);
